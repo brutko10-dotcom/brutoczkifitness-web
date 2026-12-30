@@ -1,0 +1,96 @@
+'use strict';
+{
+  // ---- Mérés: süti, azonosító és tárolás nélkül. Csak összesített számok készülnek belőle. ----
+  const url = new URL(location.href);
+  let forras = (url.searchParams.get('utm_source') || url.searchParams.get('forras') || '').toLowerCase();
+  const kampany = (url.searchParams.get('utm_campaign') || url.searchParams.get('kampany') || '').toLowerCase();
+  let belepes = true;
+  if (document.referrer) {
+    const h = new URL(document.referrer).hostname.replace(/^www\./, '');
+    if (h === location.hostname) belepes = false;
+    else if (!forras) forras = h;
+  }
+  if (!forras) forras = 'közvetlen';
+  if (url.searchParams.has('forras')) {
+    url.searchParams.delete('forras'); url.searchParams.delete('kampany');
+    history.replaceState(null, '', url);
+  }
+  const nemKeri = navigator.globalPrivacyControl || navigator.doNotTrack === '1';
+  const mer = (esemeny, cimke = '') => {
+    if (nemKeri) return;
+    const adat = JSON.stringify({ oldal: location.pathname, esemeny, cimke, forras, kampany });
+    if (!navigator.sendBeacon?.('/api/esemeny', adat)) fetch('/api/esemeny', { method: 'POST', body: adat, keepalive: true }).catch(() => {});
+  };
+  mer('megtekintes');
+  if (belepes) mer('belepes');
+
+  // Belső linken továbbvisszük, honnan jött a látogató, így tárolás nélkül is látszik a jelentkezés forrása.
+  addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    if (a.dataset.meres) mer('kattintas', a.dataset.meres);
+    if (a.origin === location.origin && a.pathname !== location.pathname && !nemKeri && forras !== 'közvetlen') {
+      const c = new URL(a.href); c.searchParams.set('forras', forras);
+      if (kampany) c.searchParams.set('kampany', kampany);
+      a.href = c.href;
+    }
+  });
+
+  // ---- Súlyemelési példa ----
+  const gep = document.getElementById('gep');
+  if (gep) {
+    const s = [12, 12, 10];
+    let hasznalta = false;
+    const szamol = () => {
+      const biztos = gep.querySelector('[name=biztos]:checked').value === '1';
+      const jo = gep.querySelector('[name=het]:checked').value === '1';
+      const kesz = s.filter((x) => x >= 12).length, keves = s.some((x) => x < 8);
+      let e = '60 kg, 3 × 12 a cél', m;
+      if (!jo) { e = '60 kg, marad a súly'; m = 'Fárasztó hét volt, ilyenkor nem erőltetjük. Ez nem elakadás, jövő héten újra megnézzük.'; }
+      else if (kesz === 3 && biztos) { e = '62,5 kg, 3 × 8 a cél'; m = 'Mindhárom sorozatban megvan a 12, és magabiztos is vagy. Jöhet a következő lépcső, onnan építjük újra.'; }
+      else if (kesz === 3) { e = '60 kg, 3 × 12 még egyszer'; m = 'Az ismétlés megvan, a magabiztosság még nem. Előbb legyen a tiéd ez a súly.'; }
+      else if (keves) { e = '60 kg, 3 × 8 a cél'; m = 'Még nincs meg minden sorozatban a 8. Marad a súly, előbb a tartomány alját szedjük össze.'; }
+      else m = kesz ? (kesz === 2 ? 'Két' : 'Egy') + ' sorozatban már megvan a 12. Marad a súly, a többit is felhozzuk.' : 'Jó helyen vagy a 8 és 12 között. Marad a súly, most az ismétlésszámot növeljük.';
+      document.getElementById('ered').textContent = e;
+      document.getElementById('miert').textContent = m;
+    };
+    const valtozott = () => { szamol(); if (!hasznalta) { hasznalta = true; mer('kattintas', 'pelda-kiprobalva'); } };
+    gep.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-lep]');
+      if (!b) return;
+      const n = b.dataset.s - 1;
+      s[n] = Math.min(12, Math.max(4, s[n] + +b.dataset.lep));
+      document.getElementById('s' + b.dataset.s).textContent = s[n];
+      valtozott();
+    });
+    gep.addEventListener('change', valtozott);
+    szamol();
+  }
+
+  // ---- Űrlapok ----
+  for (const f of document.querySelectorAll('form.urlap')) {
+    const nev = f.dataset.nev, v = f.querySelector('.valasz'), g = f.querySelector('button.gomb');
+    f.addEventListener('input', () => mer('urlap-kezdes', nev), { once: true });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      g.disabled = true; v.className = 'valasz'; v.textContent = 'Küldöm…';
+      const d = Object.fromEntries(new FormData(f));
+      Object.assign(d, nemKeri ? {} : { forras, kampany });
+      try {
+        const r = await fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.hiba);
+        mer('urlap-kuldes', nev);
+        const k = document.createElement('div');
+        k.className = 'kesz'; k.tabIndex = -1;
+        const h = document.createElement('h3'), p = document.createElement('p');
+        h.textContent = `Megkaptam, köszönöm, ${d.nev.trim()}!`;
+        p.textContent = nev === 'hozzaferes' ? 'Írok, amint beléphetsz. Addig is jó edzést!' : 'E-mailben jelentkezem. Ha pár napig nem látsz tőlem levelet, nézd meg a levélszemetet is.';
+        k.append(h, p); f.replaceChildren(k); k.focus();
+      } catch (err) {
+        g.disabled = false; v.className = 'valasz hiba';
+        v.textContent = err instanceof TypeError || !err.message ? 'Nem ment el. Nézd meg, van-e interneted, és próbáld újra.' : err.message;
+      }
+    });
+  }
+}

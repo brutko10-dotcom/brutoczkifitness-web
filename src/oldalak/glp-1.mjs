@@ -1,0 +1,63 @@
+import { glp } from '../adatok.mjs';
+import { adatvedelem } from '../keret.mjs';
+
+const tartalom = [
+  ['6', 'személyi edzés', '45 perc, havi kettő. Budapesten, vagy otthon videón, ha van hozzá eszközöd.'],
+  ['3', 'egyéni megbeszélés velem', '30 perc online, havonta egy.'],
+  ['2', 'dietetikusi konzultáció', 'Online, az első és a harmadik hónapban.'],
+  ['2', 'szakpszichológusi konzultáció', '45 perc online, az első és a harmadik hónapban.'],
+];
+const csapat = [
+  ['Brutóczki Ádám', 'személyi edző, táplálkozási szakértő', 'Én vezetem a programot. Az edzésed és a heti visszajelzésed az én dolgom.'],
+  ['Béres Enikő', 'dietetikus', 'Kórházi dietetikus, sporttáplálkozási képzésen tanul. Az étkezésedben segít, amikor kevés az étvágyad.'],
+  ['Böszörményi Luca', 'klinikai szakpszichológus', 'Az evéshez, a testképhez és a megszokásokhoz fűződő kérdésekben számíthatsz rá.'],
+];
+
+export default {
+  ut: '/glp-1/',
+  cim: 'GLP-1 program: edzés, étkezés, szokások három hónapban | Brutoczkifitness',
+  leiras: `Három hónapos program GLP-1 gyógyszert szedőknek: személyi edző, dietetikus és klinikai szakpszichológus. Legfeljebb ${glp.letszam} fő, ${glp.ar}.`,
+  gomb: ['#jelentkezes', 'Jelentkezem'],
+  torzs: `
+<section class="sav kek cimsav"><div class="sor">
+<h1>Vigyázzunk az izmodra, amíg fogysz</h1>
+<p class="nagy">Három hónapos program azoknak, akik GLP-1 gyógyszert szednek, elkezdeni készülnek, vagy az orvosukkal egyeztetve abbahagyták. Edző, dietetikus és pszichológus segít, legfeljebb ${glp.letszam} embernek.</p>
+<a class="gomb feher" href="#jelentkezes" data-meres="nyito">Jelentkezem a programra</a>
+</div></section>
+
+<section class="sav"><div class="sor ket">
+<div>
+<h2>Miért kell mellé edzés?</h2>
+<p class="nagy">Ha kevesebbet eszel, könnyen kevés lesz a fehérje is, és a zsírral együtt izmot is veszíthetsz. Az erősítő edzés és az elég fehérje segít megtartani.</p>
+<p>A gyógyszeredről mindig az orvosod dönt. Mi az edzésben, az étkezésben és a szokásokban segítünk.</p>
+</div>
+<div class="oszinte"><h3>Amit nem ígérek</h3><p>Azt, hogy a gyógyszer után egy kiló sem jön vissza. Egy <a href="https://pubmed.ncbi.nlm.nih.gov/41500720/">37 vizsgálatot összesítő elemzés</a> szerint a visszahízás gyakori, és nem találtak bizonyítékot arra, hogy az életmódprogram lassítja.</p><p>Amit adok: erősítés, rendezett étkezés, követés, és olyan tudás, ami nálad marad.</p></div>
+</div></section>
+
+<section class="sav vilagos"><div class="sor">
+<h2>Mi van benne?</h2>
+<div class="szamok">${tartalom.map(([n, c, l]) => `<div><strong>${n}</strong><b>${c}</b><p>${l}</p></div>`).join('')}</div>
+<p>Ehhez jön a saját edzésterved, a naplód és minden héten személyes visszajelzés tőlem, két munkanapon belül.</p>
+</div></section>
+
+<section class="sav"><div class="sor ket">
+<div><h2>Kikkel dolgozol?</h2>${csapat.map(([n, s, l]) => `<div class="ember"><b>${n}</b><i>${s}</i><p>${l}</p></div>`).join('')}</div>
+<div class="arak"><div><span>A teljes három hónap</span><strong>${glp.ar}</strong><i>vagy ${glp.reszlet}</i></div>
+<p>A gyógyszer és az orvosi vizsgálat ára nincs benne.</p>
+<h3>Budapesten kívül élsz?</h3><p>A konzultációk online vannak, és az edzéshez is csatlakozhatsz otthonról, ha van felszerelésed.</p>
+<h3>Lesz ebből alkalmazás is?</h3><p>Tervezem. Ha már biztosat tudok mondani, itt fogod látni.</p></div>
+</div></section>
+
+<section class="sav ej" id="jelentkezes"><div class="sor ket">
+<div><h2>Jelentkezés</h2><p class="nagy">Személyesen olvasom el, és e-mailben írok a részletekről.</p><p>Itt csak az elérhetőségedet kérem. A gyógyszeredről és az egészségedről kérlek ne írj ide semmit, azt később, védettebb formában beszéljük meg.</p></div>
+<form class="urlap" method="post" action="/api/jelentkezes" data-nev="glp">
+<input type="hidden" name="tipus" value="glp">
+<div class="mezok"><label>Neved <input name="nev" autocomplete="name" maxlength="80" required></label>
+<label>E-mail-címed <input name="email" type="email" autocomplete="email" maxlength="160" required></label></div>
+<label>Telefonszámod, ha inkább hívjalak <input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label>
+${adatvedelem('Kifejezetten hozzájárulok, hogy Ádám kezelje a jelentkezésemet, ami az egészségemre is utalhat, és emiatt megkeressen.')}
+<button class="gomb">Elküldöm a jelentkezést</button>
+<p class="valasz" role="status"></p>
+</form>
+</div></section>`,
+};

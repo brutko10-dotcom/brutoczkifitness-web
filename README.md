@@ -1,10 +1,28 @@
 # Brutoczkifitness – új weboldal
 
-Az új oldal kódja. A mostani brutoczkifitness.com ettől független, és változatlanul megy tovább.
+Brutóczki Ádám személyi edző új oldala. A mostani brutoczkifitness.com ettől független, és változatlanul megy tovább.
 
-- `public/`: az oldal fájljai, ezeket szolgálja ki a Cloudflare
-- `wrangler.jsonc`: a Cloudflare-kitétel beállításai
+Cím: https://brutoczkifitness-web.brutoczkifitness.workers.dev
 
-Kitétel kézzel: `npx wrangler deploy`
+## Mi hol van
 
-A keresők elől az oldal egyelőre el van rejtve (`noindex` az `index.html`-ben). Élesítéskor ezt ki kell venni.
+- `src/adatok.mjs`: árak, elérhetőségek, vélemények, a végleges cím. Ezeket csak itt kell átírni.
+- `src/oldalak/`: az oldalak szövege. `src/keret.mjs`: fejléc, lábléc.
+- `statikus/`: kinézet, képek, betűk, a böngészőben futó program.
+- `worker/`: jelentkezések fogadása, látogatottságmérés, és az `/admin` felület.
+- `adatbazis/`: az adatbázis szerkezete (Cloudflare D1, uniós helyen).
+
+## Kipróbálás és kitétel
+
+- `npm install`, utána `npm run dev`: helyi próba. A helyi `/admin` jelszava a `.dev.vars` fájlba kerül: `ADMIN_JELSZO=...`
+- `npm run kitesz`: kitétel a Cloudflare-re. Új adatbázis-változás előtte: `npx wrangler d1 migrations apply DB --remote`
+
+## Jelentkezések és számok
+
+Az `/admin` oldalon, `adam` névvel. A jelszó az `ADMIN_JELSZO` titok a Cloudflare felületén, legalább 12 karakter. Kódba soha nem kerülhet.
+
+A mérés süti és azonosító nélkül, összesített számokkal dolgozik. Kampánylinkhez: `?utm_source=instagram&utm_campaign=januar`.
+
+## Élesítéskor
+
+`src/adatok.mjs`: a végleges cím és `eles: true`, ettől kerül ki a keresőket tiltó sor.
