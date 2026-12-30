@@ -1,4 +1,4 @@
-# Brutóczki Fitness – új weboldal
+# Brutoczkifitness – új weboldal
 
 Az új oldal kódja. A mostani brutoczkifitness.com ettől független, és változatlanul megy tovább.
 
