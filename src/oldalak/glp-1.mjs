@@ -28,10 +28,10 @@ export default {
 <section class="sav"><div class="sor ket">
 <div>
 <h2>Miért kell mellé edzés?</h2>
-<p class="nagy">Ha kevesebbet eszel, könnyen kevés lesz a fehérje is, és a zsírral együtt izmot is veszíthetsz. Az erősítő edzés és az elég fehérje segít megtartani.</p>
+<p class="nagy">Ha kevesebbet eszel, könnyen kevés lesz a fehérje is, és a zsírral együtt izmot is veszíthetsz. Ezért erősítünk, figyelünk a fehérjére, és követjük, hogyan haladsz.</p>
 <p>A gyógyszeredről mindig az orvosod dönt. Mi az edzésben, az étkezésben és a szokásokban segítünk.</p>
 </div>
-<div class="oszinte"><h3>Amit nem ígérek</h3><p>Azt, hogy a gyógyszer után egy kiló sem jön vissza. Egy <a href="https://pubmed.ncbi.nlm.nih.gov/41500720/">37 vizsgálatot összesítő elemzés</a> szerint a visszahízás gyakori, és nem találtak bizonyítékot arra, hogy az életmódprogram lassítja.</p><p>Amit adok: erősítés, rendezett étkezés, követés, és olyan tudás, ami nálad marad.</p></div>
+<div class="oszinte"><h3>Amit nem ígérek</h3><p><b>Azt, hogy minden izmod megmarad.</b> Egy <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13871404/">31 vizsgálatos áttekintés</a> szerint az edzés segíthet, de a gyógyszer mellett ez még nem bizonyított. <small>Brazil közpénzből készült.</small></p><p><b>Azt, hogy a gyógyszer után egy kiló sem jön vissza.</b> Egy <a href="https://pubmed.ncbi.nlm.nih.gov/41500720/">37 vizsgálatos elemzés</a> szerint a visszahízás gyakori. Arra nem találtak bizonyítékot, hogy az életmódprogram lassítja, de ezt alig vizsgálták. <small>Főleg brit közpénzből készült, három szerző munkáját részben egy gyógyszercég alapítványa is fizeti.</small></p><p>Amit adok: erősítés, rendezett étkezés, követés, és olyan tudás, ami nálad marad.</p></div>
 </div></section>
 
 <section class="sav ej"><div class="sor">

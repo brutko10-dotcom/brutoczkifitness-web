@@ -48,7 +48,7 @@ export default {
 <h2>Egy rossz reggel a mérlegen még nem baj</h2>
 <p class="nagy">A napi súlyod ugrál: só, víz, alvás, menstruáció. Ezért a heti átlagot nézzük, és csak akkor nyúlunk a keretedhez, ha az tényleg megállt.</p>
 <ul class="lista">
-<li><b>Kalória és fehérje.</b> Ez a kettő számít a legtöbbet, ha fogynál, és közben az izmodat is megtartanád.</li>
+<li><b>Kalória és fehérje.</b> Ez a kettő számít a legtöbbet, ha fogynál, és közben az izmodra is figyelnél.</li>
 <li><b>Kevés gépelés.</b> Ha macera vezetni, abbahagyod. Ezért csak azt kérem, ami tényleg kell.</li>
 <li><b>Böngészőből nyílik.</b> Nem kell letölteni, és kiteheted a telefonod kezdőképernyőjére.</li>
 </ul>

@@ -153,6 +153,7 @@ details p{padding-bottom:22px}
 .arak span{font-weight:700;font-size:19px}.arak i{font-style:normal;color:var(--halk)}.arak h3{margin-top:12px}
 .lepesek{margin:0;padding-left:1.3em;display:grid;gap:14px;font-size:19px}.lepesek li::marker{font-weight:800;color:var(--link)}
 .oszinte{background:var(--kartya);border-radius:6px;padding:clamp(24px,3vw,40px);display:grid;gap:14px}
+.oszinte small{display:block;margin-top:4px;font-size:15px;color:var(--halk)}
 .szamok{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:40px 0 36px}
 .szamok strong{display:block;font-size:84px;line-height:1;font-weight:800;font-style:italic;color:var(--fenyes)}
 .szamok b{display:block;font-size:19px;line-height:1.25;margin:6px 0}
