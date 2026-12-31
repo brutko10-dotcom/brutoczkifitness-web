@@ -9,7 +9,7 @@ const tartalom = [
 ];
 const csapat = [
   ['adam-csapat.webp', 640, 'Brutóczki Ádám sötétkék pólóban, karba tett kézzel', 'Brutóczki Ádám', 'személyi edző, táplálkozási szakértő', '10 éve vagyok személyi edző. Azért raktam össze ezt a programot, mert a gyógyszer mellé edzés, rendezett étkezés és új szokások is kellenek. Az edzéstervedet, a heti visszajelzésedet és a havi megbeszéléseinket én viszem, és nálam nem csak a mérleg számít.'],
-  ['eniko.webp', 720, 'Béres Enikő mosolyogva, fekete felsőben', 'Béres Enikő', 'dietetikus', 'A Pécsi Tudományegyetemen lett dietetikus, most a Magyar Testnevelési és Sporttudományi Egyetemen tanul sporttáplálkozást, közben kórházban dolgozik. Vele nézed át, hogyan egyél, amikor változik az étvágyad. Nem tiltólistát kapsz tőle, hanem olyan tudást, amit később is használsz.'],
+  ['eniko.webp', 720, 'Béres Enikő mosolyogva, fekete felsőben', 'Béres Enikő', 'dietetikus', 'A Pécsi Tudományegyetemen lett dietetikus, majd elvégezte a Magyar Testnevelési és Sporttudományi Egyetem sport-specifikus dietetikai képzését. Kórházban is dolgozik. Vele nézed át, hogyan egyél, amikor változik az étvágyad. Nem tiltólistát kapsz tőle, hanem olyan tudást, amit később is használsz.'],
   ['luca.webp', 720, 'Böszörményi Luca fekete felsőben, szürke háttér előtt', 'Böszörményi Luca', 'klinikai szakpszichológus', 'Az ELTE-n lett pszichológus, a klinikai szakképzést a Pécsi Tudományegyetemen végezte el. Vele arról beszélhetsz, hogyan látod a tested, miért nyúlsz az ételhez, és mely szokások térnek vissza. A súlyod változása ugyanis magától még nem rendezi a viszonyodat az evéshez.'],
 ];
 
