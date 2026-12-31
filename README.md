@@ -23,6 +23,17 @@ Az `/admin` oldalon, `adam` névvel. A jelszó az `ADMIN_JELSZO` titok a Cloudfl
 
 A mérés süti és azonosító nélkül, összesített számokkal dolgozik. Kampánylinkhez: `?utm_source=instagram&utm_campaign=januar`.
 
+## Kártyás fizetés, próbaváltozat
+
+A `proba/` mappa. Külön címen, külön adatbázissal fut, az éles oldalra nem kerül ki: https://brutoczkifitness-fizetes.brutoczkifitness.workers.dev
+
+- Összerakás: `node proba/build.mjs` (a `dist-proba/` mappába). Helyi próba: `npx wrangler dev -c proba/wrangler.jsonc`
+- Az árak itt is a `src/adatok.mjs` fájlból jönnek.
+- Titkok nélkül játékmódban megy: a bank oldalát két gomb helyettesíti, a számla minta.
+- `STRIPE_KULCS`: csak próbakulcs (`sk_test_` vagy `rk_test_` kezdetű), éles kulccsal nem indul el. `STRIPE_ERTESITES_TITOK`: a Stripe értesítéseinek aláíró titka, az értesítések címe `/api/stripe`. Események: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted`.
+- `SZAMLAZZ_KULCS`: a Számlázz.hu Agent kulcsa. Alapból csak előnézetet kér. Bizonylatot csak `SZAMLAZZ_TESZTFIOK=igen` mellett állít ki, ezt kizárólag tesztfiókkal szabad bekapcsolni.
+- Fizetések listája: `/admin/fizetesek`. A 30 napnál régebbi próbaadatokat magától törli.
+
 ## Élesítéskor
 
 `src/adatok.mjs`: a végleges cím és `eles: true`, ettől kerül ki a keresőket tiltó sor.

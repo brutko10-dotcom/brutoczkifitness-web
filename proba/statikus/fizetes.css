@@ -1,0 +1,13 @@
+.probasav{background:#ffd34d;color:#1a1400;font-weight:600;font-size:16px;padding:10px max(5vw,20px);text-align:center}.probasav p{margin:auto;max-width:none}
+.lista.feherpipa li::before{border-color:#fff}
+.iranyito{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.urlap label>small{font-weight:400;font-size:15px;color:var(--halk)}
+.gomb.vonalas{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.gomb.vonalas:hover{background:#7f8bad33}
+.bank{max-width:760px;margin:auto}.bank h1{font-size:clamp(28px,3.2vw,44px);text-transform:none}
+#szamlak{display:grid;gap:20px}
+.szamla{color-scheme:light;background:var(--feher);color:#10172b;border-radius:6px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}.szamla h2{font-size:26px}.szamla .apro{color:#4a5267}
+.szamla dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 16px;margin:0}.szamla dt{color:#4a5267}.szamla dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.vegosszeg{font-size:34px;font-weight:800;font-style:italic;border-top:2px solid #c3c8d6;padding-top:14px;max-width:none}
+.fizetlink{margin-top:28px}
+.lista-lap{max-width:1000px;margin:auto;padding:28px 20px 80px;display:grid;gap:22px}.lista-lap h1{font-size:34px}.lista-lap h2{font-size:23px}
+.lista-lap article{background:var(--kartya);border-radius:6px;padding:20px;display:grid;gap:10px;overflow-wrap:anywhere}.lista-lap ul{margin:0;padding-left:1.2em;display:grid;gap:10px}.lista-lap small{display:block}.lista-lap form{margin-top:8px}.gond{color:#ffb4b4}
+@media(max-width:480px){.csomag span{grid-template-columns:minmax(0,1fr)}.csomag span em{grid-row:auto;grid-column:auto;justify-self:start}.iranyito{grid-template-columns:minmax(0,1fr)}.gombok .gomb{width:100%}.szamla dl{grid-template-columns:minmax(0,1fr);gap:0}.szamla dd{margin-bottom:10px}}
