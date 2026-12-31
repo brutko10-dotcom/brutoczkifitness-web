@@ -100,6 +100,12 @@ figcaption i{font-style:normal;margin-left:auto}
 .pipa input{width:24px;height:24px;margin:0;accent-color:var(--kek)}
 .csapda{position:absolute;left:-9999px}
 .valasz:empty{display:none}.valasz{font-weight:600}.valasz.hiba{color:#b3121d}
+.kerdoivsor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,80px);align-items:start}.kerdoivsor>div{display:grid;gap:18px}
+#van-kulcs,#nincs-kulcs{display:grid;gap:24px;justify-items:start}
+.kerdoiv{gap:30px}.kerdoiv fieldset{border:0;margin:0;padding:0;min-width:0}.kerdoiv legend,.kerdoiv>label{font-weight:700;font-size:19px;padding:0}.kerdoiv fieldset>p,.kerdoiv small{color:var(--halk);font-size:16px;font-weight:400}
+.valaszto{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.valaszto label{position:relative;display:block;cursor:pointer}.valaszto input{position:absolute;opacity:0;inset:0;margin:0}
+.valaszto span{display:block;padding:11px 16px;border:2px solid var(--vonal);border-radius:4px;font-size:17px;font-weight:500}.valaszto input:checked+span{border-color:var(--kek);background:var(--kek);color:#fff}.valaszto input:focus-visible+span{outline:3px solid var(--kek);outline-offset:3px}
+.gombok{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}.gombok a{padding:10px 0}.apro{font-size:15px;color:var(--halk)}[hidden]{display:none!important}
 .kesz{display:grid;gap:12px;align-content:center;min-height:300px}
 
 .rovid{display:grid;gap:40px}.rovid>.gomb{justify-self:start}
@@ -160,7 +166,7 @@ details p{padding-bottom:22px}
 .ember{padding:14px 0}.ember b{font-size:20px;display:block}.ember i{font-style:normal;color:var(--halk);display:block;margin-bottom:4px}
 .csapat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:clamp(28px,3vw,44px)}
 .csapat>div{display:grid;gap:20px;align-content:start}.csapat img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
-.csapat h3{margin:0}.csapat i{font-style:normal;color:var(--link);display:block;margin:2px 0 10px}
+.csapat h3{margin:0}.csapat i{font-style:normal;color:var(--link);display:block;margin-top:2px}.csapat p{margin-top:-10px}
 .adat{margin:0 0 20px;display:grid;gap:2px}.adat dt{font-weight:700;font-size:20px}.adat dd{margin:0 0 14px;color:#cdd3e2}
 .szoveg{max-width:760px}.szoveg h2{margin-top:24px;font-size:28px}
 
@@ -181,7 +187,8 @@ details p{padding-bottom:22px}
 .ket,.kerdesek,.nyito,.utak,.harom,.csoport{grid-template-columns:minmax(0,1fr)}
 .fej{padding-block:8px}
 .melyik a{grid-template-columns:minmax(0,1fr) auto}.melyik b{grid-column:1/-1}
-.csapat{grid-template-columns:minmax(0,1fr);gap:32px}.csapat>div{grid-template-columns:minmax(112px,30%) minmax(0,1fr);align-items:start}
+.csapat{grid-template-columns:minmax(0,1fr);gap:32px}.csapat>div{grid-template-columns:minmax(112px,30%) minmax(0,1fr);grid-template-rows:auto 1fr}.csapat img{grid-row:1/3}
+.kerdoivsor{grid-template-columns:minmax(0,1fr)}
 .nyito{min-height:0}.szo{padding:36px max(5vw,20px) 32px}
 .nyito img{max-height:none;height:auto}
 .suly{order:2}.szinpad{order:2}
@@ -189,6 +196,7 @@ details p{padding-bottom:22px}
 .lab .sor{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:480px){
+.csapat>div{gap:14px 18px;align-items:center}.csapat img{grid-row:auto}.csapat p{grid-column:1/-1;margin:0}
 .mezok{grid-template-columns:minmax(0,1fr)}.szo .gomb,.urlap .gomb{width:100%}
 .fej .sor{gap:8px}.fej .logo{font-size:14px;gap:4px}.fej .logo b{padding:5px}.gomb.kicsi{padding:8px 10px;font-size:15px}.menu summary{padding-inline:11px;font-size:15px}
 .artabla.ketto thead{position:absolute;left:-9999px}.artabla.ketto,.artabla.ketto tbody{display:block}

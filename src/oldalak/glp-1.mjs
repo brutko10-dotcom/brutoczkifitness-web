@@ -8,9 +8,9 @@ const tartalom = [
   ['2', 'szakpszichológusi konzultáció', '45 perc online, az első és a harmadik hónapban.'],
 ];
 const csapat = [
-  ['adam-csapat.webp', 640, 'Brutóczki Ádám sötétkék pólóban, karba tett kézzel', 'Brutóczki Ádám', 'személyi edző, táplálkozási szakértő', 'Én vezetem a programot. Az edzésed és a heti visszajelzésed az én dolgom.'],
-  ['eniko.webp', 720, 'Béres Enikő mosolyogva, fekete felsőben', 'Béres Enikő', 'dietetikus', 'Kórházi dietetikus, sporttáplálkozási képzésen tanul. Az étkezésedben segít, amikor kevés az étvágyad.'],
-  ['luca.webp', 720, 'Böszörményi Luca fekete felsőben, szürke háttér előtt', 'Böszörményi Luca', 'klinikai szakpszichológus', 'Az evéshez, a testképhez és a megszokásokhoz fűződő kérdésekben számíthatsz rá.'],
+  ['adam-csapat.webp', 640, 'Brutóczki Ádám sötétkék pólóban, karba tett kézzel', 'Brutóczki Ádám', 'személyi edző, táplálkozási szakértő', '10 éve vagyok személyi edző. Azért raktam össze ezt a programot, mert a gyógyszer mellé edzés, rendezett étkezés és új szokások is kellenek. Az edzéstervedet, a heti visszajelzésedet és a havi megbeszéléseinket én viszem, és nálam nem csak a mérleg számít.'],
+  ['eniko.webp', 720, 'Béres Enikő mosolyogva, fekete felsőben', 'Béres Enikő', 'dietetikus', 'A Pécsi Tudományegyetemen lett dietetikus, most a Magyar Testnevelési és Sporttudományi Egyetemen tanul sporttáplálkozást, közben kórházban dolgozik. Vele nézed át, hogyan egyél, amikor változik az étvágyad. Nem tiltólistát kapsz tőle, hanem olyan tudást, amit később is használsz.'],
+  ['luca.webp', 720, 'Böszörményi Luca fekete felsőben, szürke háttér előtt', 'Böszörményi Luca', 'klinikai szakpszichológus', 'Az ELTE-n lett pszichológus, a klinikai szakképzést a Pécsi Tudományegyetemen végezte el. Vele arról beszélhetsz, hogyan látod a tested, miért nyúlsz az ételhez, és mely szokások térnek vissza. A súlyod változása ugyanis magától még nem rendezi a viszonyodat az evéshez.'],
 ];
 
 export default {
@@ -42,7 +42,7 @@ export default {
 
 <section class="sav"><div class="sor">
 <h2>Kikkel dolgozol?</h2>
-<div class="csapat">${csapat.map(([k, m, a, n, sz, l]) => `<div><img src="/kepek/${k}" width="${m}" height="${m}" alt="${a}" loading="lazy"><div><h3>${n}</h3><i>${sz}</i><p>${l}</p></div></div>`).join('')}</div>
+<div class="csapat">${csapat.map(([k, m, a, n, sz, l]) => `<div><img src="/kepek/${k}" width="${m}" height="${m}" alt="${a}" loading="lazy"><div><h3>${n}</h3><i>${sz}</i></div><p>${l}</p></div>`).join('')}</div>
 </div></section>
 
 <section class="sav ej"><div class="sor ket">
@@ -53,13 +53,13 @@ export default {
 </div></section>
 
 <section class="sav kek" id="jelentkezes"><div class="sor ket">
-<div><h2>Jelentkezés</h2><p class="nagy">Személyesen olvasom el, és e-mailben írok a részletekről.</p><p>Itt csak az elérhetőségedet kérem. A gyógyszeredről és az egészségedről kérlek ne írj ide semmit, azt később, védettebb formában beszéljük meg.</p></div>
+<div><h2>Jelentkezés</h2><p class="nagy">Személyesen olvasom el, és e-mailben írok a részletekről.</p><p>Itt csak az elérhetőségedet kérem, utána jön pár rövid kérdés, amit ki is hagyhatsz. A gyógyszeredről és az egészségedről kérlek ne írj ide semmit, azt később, védettebb formában beszéljük meg.</p></div>
 <form class="urlap" method="post" action="/api/jelentkezes" data-nev="glp">
 <input type="hidden" name="tipus" value="glp">
 <div class="mezok"><label>Neved <input name="nev" autocomplete="name" maxlength="80" required></label>
 <label>E-mail-címed <input name="email" type="email" autocomplete="email" maxlength="160" required></label></div>
 <label>Telefonszámod, ha inkább hívjalak <input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label>
-${adatvedelem('Kifejezetten hozzájárulok, hogy Ádám kezelje a jelentkezésemet, ami az egészségemre is utalhat, és emiatt megkeressen.')}
+${adatvedelem('Kifejezetten hozzájárulok, hogy Ádám kezelje a jelentkezésemet és az utána megadott válaszaimat, amik az egészségemre is utalhatnak, és emiatt megkeressen.')}
 <button class="gomb">Elküldöm a jelentkezést</button>
 <p class="valasz" role="status"></p>
 </form>

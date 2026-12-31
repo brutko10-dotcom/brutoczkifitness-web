@@ -9,6 +9,7 @@ import online from './src/oldalak/online-edzes.mjs';
 import taplalkozas from './src/oldalak/taplalkozas.mjs';
 import szemelyi from './src/oldalak/szemelyi-edzes.mjs';
 import glp from './src/oldalak/glp-1.mjs';
+import glpKerdesek from './src/oldalak/glp-kerdesek.mjs';
 import rolam from './src/oldalak/rolam.mjs';
 import { adatkezeles, koszonom, hianyzik } from './src/oldalak/egyeb.mjs';
 
@@ -16,7 +17,7 @@ const ki = new URL('./dist/', import.meta.url).pathname;
 rmSync(ki, { recursive: true, force: true });
 cpSync(new URL('./statikus/', import.meta.url).pathname, ki, { recursive: true });
 
-for (const o of [kezdolap, szolgaltatasok, szemelyi, online, taplalkozas, glp, rolam, adatkezeles, koszonom, hianyzik]) {
+for (const o of [kezdolap, szolgaltatasok, szemelyi, online, taplalkozas, glp, rolam, adatkezeles, koszonom, glpKerdesek, hianyzik]) {
   const hova = join(ki, o.ut.endsWith('/') ? o.ut + 'index.html' : o.ut);
   mkdirSync(dirname(hova), { recursive: true });
   writeFileSync(hova, keret(o));

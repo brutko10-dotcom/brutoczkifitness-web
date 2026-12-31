@@ -77,7 +77,7 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
 
   // ---- Űrlapok ----
-  for (const f of document.querySelectorAll('form.urlap')) {
+  for (const f of document.querySelectorAll('form.urlap:not(.kerdoiv)')) {
     const nev = f.dataset.nev, v = f.querySelector('.valasz'), g = f.querySelector('button.gomb');
     f.addEventListener('input', () => mer('urlap-kezdes', nev), { once: true });
     f.addEventListener('submit', async (e) => {
@@ -90,12 +90,45 @@
         const j = await r.json();
         if (!r.ok) throw new Error(j.hiba);
         mer('urlap-kuldes', nev);
+        if (j.tovabb) { location.assign(j.tovabb); return; }
         const k = document.createElement('div');
         k.className = 'kesz'; k.tabIndex = -1;
         const h = document.createElement('h3'), p = document.createElement('p');
         h.textContent = `Megkaptam, köszönöm, ${d.nev.trim()}!`;
         p.textContent = nev === 'hozzaferes' ? 'Írok, amint beléphetsz. Addig is jó edzést!' : 'E-mailben jelentkezem. Ha pár napig nem látsz tőlem levelet, nézd meg a levélszemetet is.';
         k.append(h, p); f.replaceChildren(k); k.focus();
+      } catch (err) {
+        g.disabled = false; v.className = 'valasz hiba';
+        v.textContent = err instanceof TypeError || !err.message ? 'Nem ment el. Nézd meg, van-e interneted, és próbáld újra.' : err.message;
+      }
+    });
+  }
+
+  // ---- Kérdések a GLP-1 jelentkezés után. A kulcs a cím # utáni részében jön, így nem kerül naplóba. ----
+  const kf = document.querySelector('form.kerdoiv');
+  if (kf) {
+    const kulcs = location.hash.slice(1), v = kf.querySelector('.valasz'), g = kf.querySelector('button.gomb');
+    const van = /^[0-9a-f]{32}$/.test(kulcs);
+    document.getElementById('nincs-kulcs').hidden = van;
+    document.getElementById('van-kulcs').hidden = document.getElementById('kerdesek').hidden = !van;
+    kf.addEventListener('change', () => {
+      for (const m of kf.querySelectorAll('[data-ha]')) m.hidden = !m.dataset.ertek.split('|').includes(new FormData(kf).get(m.dataset.ha));
+    });
+    kf.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      g.disabled = true; v.className = 'valasz'; v.textContent = 'Küldöm…';
+      const fd = new FormData(kf), d = { kulcs };
+      for (const n of new Set(fd.keys())) d[n] = fd.getAll(n);
+      try {
+        const r = await fetch(kf.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.hiba);
+        mer('kattintas', 'glp-kerdesek-elkuldve');
+        const k = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p');
+        k.className = 'kesz'; k.tabIndex = -1;
+        h.textContent = 'Megvannak a válaszaid, köszönöm!';
+        p.textContent = 'Átnézem őket, és e-mailben jelentkezem.';
+        k.append(h, p); kf.replaceChildren(k); k.focus();
       } catch (err) {
         g.disabled = false; v.className = 'valasz hiba';
         v.textContent = err instanceof TypeError || !err.message ? 'Nem ment el. Nézd meg, van-e interneted, és próbáld újra.' : err.message;

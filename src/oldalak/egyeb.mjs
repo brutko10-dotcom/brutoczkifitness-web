@@ -13,6 +13,7 @@ export const adatkezeles = {
 <h3>Korai hozzáférés</h3><p>Keresztnév, e-mail-cím és a választott csomag. Azért kérem, hogy szóljak az indulásról. Alapja a hozzájárulásod.</p>
 <h3>Jelentkezés személyi edzésre, online edzésre vagy táplálkozási tanácsadásra</h3><p>Név, e-mail-cím, a választott csomag, személyi edzésnél a terem és hogy párban jönnél-e, a telefonszámod, ha megadod, és amit magadról írsz. Azért kérem, hogy válaszoljak és időpontot egyeztessünk. Alapja a hozzájárulásod.</p>
 <h3>Jelentkezés a GLP-1 programra</h3><p>Név, e-mail-cím és a telefonszámod, ha megadod. Már a jelentkezés is utalhat az egészségi állapotodra, ezért ehhez kifejezett hozzájárulást kérek. Más egészségügyi adatot ezen az űrlapon ne küldj.</p>
+<h3>Kérdések a GLP-1 jelentkezés után</h3><p>Nem kötelező kitölteni. A célodra, az edzés helyére, az otthoni eszközeidre, a szabad idődre és a kezdésre kérdezek rá, hogy felkészülten írjak neked. A válaszaid a jelentkezésed mellé kerülnek, ugyanazzal a hozzájárulással, és azzal együtt törlődnek.</p>
 <p><b>Őrzés:</b> a jelentkezésed legfeljebb 12 hónapig marad meg, utána a rendszer magától törli. Ha előbb kéred, előbb törlöm.</p>
 <h2>Hogyan mérem a látogatottságot?</h2>
 <p>Csak összesített számokat tárolok: melyik nap, melyik oldalt hányszor nyitották meg, honnan érkeztek, telefonról vagy gépről, és hányan nyomtak meg egy gombot. Nincs süti, látogatói azonosító vagy eltárolt IP-cím, így ezekből nem tudom, ki vagy. Ha a böngésződben kérted, hogy ne kövessenek, ezt sem számolom.</p>
