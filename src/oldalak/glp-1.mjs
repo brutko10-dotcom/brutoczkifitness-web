@@ -8,9 +8,9 @@ const tartalom = [
   ['2', 'szakpszichológusi konzultáció', '45 perc online, az első és a harmadik hónapban.'],
 ];
 const csapat = [
-  ['Brutóczki Ádám', 'személyi edző, táplálkozási szakértő', 'Én vezetem a programot. Az edzésed és a heti visszajelzésed az én dolgom.'],
-  ['Béres Enikő', 'dietetikus', 'Kórházi dietetikus, sporttáplálkozási képzésen tanul. Az étkezésedben segít, amikor kevés az étvágyad.'],
-  ['Böszörményi Luca', 'klinikai szakpszichológus', 'Az evéshez, a testképhez és a megszokásokhoz fűződő kérdésekben számíthatsz rá.'],
+  ['adam-csapat.webp', 640, 'Brutóczki Ádám sötétkék pólóban, karba tett kézzel', 'Brutóczki Ádám', 'személyi edző, táplálkozási szakértő', 'Én vezetem a programot. Az edzésed és a heti visszajelzésed az én dolgom.'],
+  ['eniko.webp', 720, 'Béres Enikő mosolyogva, fekete felsőben', 'Béres Enikő', 'dietetikus', 'Kórházi dietetikus, sporttáplálkozási képzésen tanul. Az étkezésedben segít, amikor kevés az étvágyad.'],
+  ['luca.webp', 720, 'Böszörményi Luca fekete felsőben, szürke háttér előtt', 'Böszörményi Luca', 'klinikai szakpszichológus', 'Az evéshez, a testképhez és a megszokásokhoz fűződő kérdésekben számíthatsz rá.'],
 ];
 
 export default {
@@ -40,11 +40,15 @@ export default {
 <p>Ehhez jön a saját edzésterved, a naplód és minden héten személyes visszajelzés tőlem, két munkanapon belül.</p>
 </div></section>
 
-<section class="sav"><div class="sor ket">
-<div><h2>Kikkel dolgozol?</h2>${csapat.map(([n, s, l]) => `<div class="ember"><b>${n}</b><i>${s}</i><p>${l}</p></div>`).join('')}</div>
+<section class="sav"><div class="sor">
+<h2>Kikkel dolgozol?</h2>
+<div class="csapat">${csapat.map(([k, m, a, n, sz, l]) => `<div><img src="/kepek/${k}" width="${m}" height="${m}" alt="${a}" loading="lazy"><div><h3>${n}</h3><i>${sz}</i><p>${l}</p></div></div>`).join('')}</div>
+</div></section>
+
+<section class="sav ej"><div class="sor ket">
 <div class="arak"><div><span>A teljes három hónap</span><strong>${glp.ar}</strong><i>vagy ${glp.reszlet}</i></div>
-<p>A gyógyszer és az orvosi vizsgálat ára nincs benne.</p>
-<h3>Budapesten kívül élsz?</h3><p>A konzultációk online vannak, és az edzéshez is csatlakozhatsz otthonról, ha van felszerelésed.</p>
+<p>A gyógyszer és az orvosi vizsgálat ára nincs benne.</p></div>
+<div><h3>Budapesten kívül élsz?</h3><p>A konzultációk online vannak, és az edzéshez is csatlakozhatsz otthonról, ha van felszerelésed.</p>
 <h3>Lesz ebből alkalmazás is?</h3><p>Tervezem. Ha már biztosat tudok mondani, itt fogod látni.</p></div>
 </div></section>
 
