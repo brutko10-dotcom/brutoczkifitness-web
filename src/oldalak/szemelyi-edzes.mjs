@@ -1,5 +1,5 @@
-import { szemelyi, termek, oldal } from '../adatok.mjs';
-import { adatvedelem } from '../keret.mjs';
+import { szemelyi, termek, oldal, berletek, projektek, hibrid } from '../adatok.mjs';
+import { artabla, jelentkezo } from '../keret.mjs';
 
 export default {
   ut: '/szemelyi-edzes/',
@@ -8,10 +8,11 @@ export default {
   gomb: ['#jelentkezes', 'Jelentkezem'],
   ld: { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Személyi edzés', areaServed: 'Budapest', provider: { '@type': 'Person', name: 'Brutóczki Ádám', url: oldal.cim }, offers: { '@type': 'Offer', price: szemelyi.egyeni.replace(/\D/g, ''), priceCurrency: 'HUF' } },
   torzs: `
-<section class="sav kek cimsav"><div class="sor">
+<section class="sav ej cimsav"><div class="sor">
 <h1>Személyi edzés Budapesten</h1>
 <p class="nagy">Kevés embert vállalok egyszerre. Így tényleg ismerlek, és nem sablonból edzünk.</p>
-<a class="gomb feher" href="#jelentkezes" data-meres="nyito">Jelentkezem az első alkalomra</a>
+<a class="gomb" href="#jelentkezes" data-meres="nyito">Jelentkezem az első alkalomra</a>
+<a class="mellek" href="#arak" data-meres="nyito-arak">Megnézem az árakat</a>
 </div></section>
 
 <section class="sav"><div class="sor ket">
@@ -32,7 +33,13 @@ ${termek.map((t) => `<p><b>${t.nev}</b><br>${t.hol}</p>`).join('')}
 </div>
 </div></section>
 
-<section class="sav vilagos"><div class="sor ket">
+<section class="sav ej" id="arak"><div class="sor">
+<div class="csoport"><div><h2>Alkalmak</h2><p>Kipróbálnád, vagy csak edzeni szeretnél? Annyi alkalmat veszel, amennyi belefér. Egy edzés ára mindegyiknél ugyanannyi.</p><a class="gomb" href="#jelentkezes" data-csomag="Első alkalom" data-meres="csomag-alkalom">Kezdjük az elsővel</a></div>${artabla(berletek)}</div>
+<div class="csoport"><div><h2>Projektek</h2><p>Ha komoly változást szeretnél. Az edzések mellé étrendajánlást és edzéstervet kapsz, és naplóban követjük, hogyan haladsz. Egy edzés itt olcsóbb.</p><a class="gomb" href="#jelentkezes" data-csomag="3 hónapos projekt" data-meres="csomag-projekt">Projekt érdekel</a></div>${artabla(projektek)}</div>
+<div class="csoport"><div><h2>Hibrid, projekt után</h2><p>Kevesebb személyes edzés, a többit egyedül csinálod a terved szerint. Naplóban követlek, elemzem a videóidat, és üzenetben kérdezhetsz. Bármelyik projekt után elérhető.</p><a class="gomb" href="#jelentkezes" data-csomag="Hibrid, projekt után" data-meres="csomag-hibrid">Hibrid érdekel</a></div>${artabla(hibrid)}</div>
+</div></section>
+
+<section class="sav"><div class="sor ket fent">
 <div>
 <h2>Akkor leszünk jó csapat, ha</h2>
 <ul class="lista">
@@ -45,19 +52,11 @@ ${termek.map((t) => `<p><b>${t.nev}</b><br>${t.hol}</p>`).join('')}
 <ol class="lepesek"><li>Elolvasom, amit írtál.</li><li>E-mailben válaszolok, hogy van-e szabad helyem.</li><li>Ha igen, megbeszéljük az első időpontot.</li></ol></div>
 </div></section>
 
-<section class="sav ej" id="jelentkezes"><div class="sor ket">
-<div><h2>Jelentkezés</h2><p class="nagy">Pár mondat elég. Minél őszintébb, annál jobban tudok segíteni.</p><p>Egészségügyi részletet, leletet, diagnózist kérlek ne írj ide, azt személyesen beszéljük meg.</p></div>
-<form class="urlap" method="post" action="/api/jelentkezes" data-nev="szemelyi">
-<input type="hidden" name="tipus" value="szemelyi">
-<div class="mezok"><label>Neved <input name="nev" autocomplete="name" maxlength="80" required></label>
-<label>E-mail-címed <input name="email" type="email" autocomplete="email" maxlength="160" required></label></div>
-<label>Telefonszámod, ha inkább hívjalak <input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label>
-<div class="mezok"><label>Mit szeretnél? <select name="erdeklodes"><option value="fogyas">Fogyni</option><option value="izom">Izmosodni</option><option value="ero">Erősödni</option><option value="kezdes">Elkezdeni mozogni</option><option value="verseny">Versenyre készülni</option></select></label>
-<label>Hol lenne jó? <select name="hely"><option value="mindegy">Mindegy</option>${termek.map((t) => `<option>${t.nev}</option>`).join('')}</select></label></div>
-<label>Mi akadályozott eddig? <textarea name="uzenet" rows="4" maxlength="1500"></textarea></label>
-${adatvedelem('Hozzájárulok, hogy Ádám a jelentkezésem miatt megkeressen.')}
-<button class="gomb">Elküldöm a jelentkezést</button>
-<p class="valasz" role="status"></p>
-</form>
-</div></section>`,
+${jelentkezo({
+  tipus: 'szemelyi', cim: 'Jelentkezés', szoveg: 'Pár mondat elég. Minél őszintébb, annál jobban tudok segíteni.',
+  csomagok: ['Első alkalom', ...berletek.slice(1).map((b) => b.nev), ...projektek.map((p) => p.nev), 'Hibrid, projekt után', 'Még nem tudom'],
+  mezok: `<div class="mezok"><label>Egyedül vagy párban? <select name="erdeklodes"><option value="egyeni">Egyedül</option><option value="paros">Párban</option></select></label>
+<label>Hol lenne jó? <select name="hely"><option value="mindegy">Mindegy</option>${termek.map((t) => `<option>${t.nev}</option>`).join('')}</select></label></div>`,
+  kerdes: 'Mit szeretnél elérni, és mi akadályozott eddig?',
+})}`,
 };

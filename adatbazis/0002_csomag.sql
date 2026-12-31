@@ -1,0 +1,1 @@
+ALTER TABLE jelentkezesek ADD COLUMN csomag TEXT NOT NULL DEFAULT '';

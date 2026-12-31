@@ -1,4 +1,4 @@
-import { csomagok, velemenyek, szemelyi, glp, oldal, kapcsolat } from '../adatok.mjs';
+import { csomagok, velemenyek, szolgaltatasok, oldal, kapcsolat } from '../adatok.mjs';
 import { adatvedelem } from '../keret.mjs';
 
 // Kitalált testsúlyadat a szemléltető ábrához: napi mérés és hétnapos átlag.
@@ -22,8 +22,8 @@ export default {
 <div class="szo"><div>
 <h1>Edzés és étkezés, hétről hétre hozzád igazítva</h1>
 <p>Olyan alkalmazást építek, ami megmondja, mit csinálj a következő héten az edzésben és az étkezésben. Azokkal a szabályokkal, amikkel 10 éve személyi edzőként dolgozom.</p>
-<a class="gomb feher" href="#hozzaferes" data-meres="nyito">Kérek korai hozzáférést</a>
-<a class="mellek" href="/szemelyi-edzes/" data-meres="nyito-szemelyi">Inkább személyesen edzenék</a>
+<a class="gomb" href="#hozzaferes" data-meres="nyito">Kérek korai hozzáférést</a>
+<a class="mellek" href="#szolgaltatasok" data-meres="nyito-szolgaltatasok">Inkább veled dolgoznék</a>
 </div></div>
 <img src="/kepek/adam.webp" srcset="/kepek/adam-760.webp 760w, /kepek/adam.webp 1390w" sizes="(max-width: 860px) 100vw, 50vw" width="1390" height="1345" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva" fetchpriority="high">
 </section>
@@ -74,31 +74,34 @@ ${adatvedelem('Hozzájárulok, hogy Ádám az alkalmazás indulásáról e-mailb
 </form>
 </div></section>
 
-<section class="utak">
-<a class="ut szemelyi" href="/szemelyi-edzes/" data-meres="ut-szemelyi"><h2>Személyi edzés Budapesten</h2><p>Kevés hellyel, hogy tényleg rád figyeljek. Egyénileg ${szemelyi.egyeni} egy alkalom.</p><span>Megnézem a személyi edzést</span></a>
-<a class="ut glp" href="/glp-1/" data-meres="ut-glp"><h2>GLP-1 gyógyszer mellett is erősen</h2><p>Három hónap edzővel, dietetikussal és pszichológussal, legfeljebb ${glp.letszam} fővel.</p><span>Megnézem a programot</span></a>
-</section>
+<section class="sav" id="szolgaltatasok"><div class="sor rovid">
+<h2>Velem is dolgozhatsz</h2>
+<div class="utak">
+${szolgaltatasok.map((u) => `<a class="ut" href="${u.ut}" data-meres="ut-${u.kod}"><h3>${u.nev}</h3><p>${u.mit}</p><b>${u.ar}</b><span>${u.gomb}</span></a>`).join('\n')}
+</div>
+<a class="gomb" href="/szolgaltatasok/" data-meres="osszes-ar">Összes ár egy helyen</a>
+</div></section>
 
-<section class="sav velemeny"><div class="sor">
+<section class="sav ej velemeny"><div class="sor">
 <h2>Akik már edzettek velem</h2>
 <div class="harom">${velemenyek.map((v) => `<blockquote><p>„${v.mit}”</p><footer>${v.ki}, Google-vélemény</footer></blockquote>`).join('')}</div>
 </div></section>
 
-<section class="sav ej"><div class="sor ket fordit">
+<section class="sav"><div class="sor ket fordit">
 <div class="szinpad"><img src="/kepek/szinpad-2.webp" width="393" height="590" loading="lazy" alt="Brutóczki Ádám szemből a versenyszínpadon"><img src="/kepek/szinpad-1.webp" width="393" height="590" loading="lazy" alt="Brutóczki Ádám emelt karú pózban a versenyszínpadon"></div>
 <div>
 <h2>Ádám vagyok, és magamon is ezt csinálom</h2>
 <p class="nagy">Személyi edző és táplálkozási szakértő, mellette testépítő versenyző. Kb. 200 emberrel dolgoztam eddig, és sokan évek múlva is visszajönnek.</p>
 <p>Akkor megy jól a közös munka, ha őszintén elmondod, mi megy és mi nem. A többit megoldjuk.</p>
-<a class="gomb feher" href="/rolam/" data-meres="rolam">Többet rólam</a>
+<a class="gomb" href="/rolam/" data-meres="rolam">Többet rólam</a>
 </div>
 </div></section>
 
-<section class="sav"><div class="sor kerdesek">
+<section class="sav ej"><div class="sor kerdesek">
 <h2>Amit kérdezni szoktak</h2>
 <div>
 <details><summary>Mikor indul az alkalmazás?</summary><p>2027 elején, először kevés emberrel. Akik feliratkoztak, előbb kapnak hozzáférést, mint mindenki más.</p></details>
-<details><summary>Te fogod nézni a naplómat?</summary><p>Hetente személyesen nem. Az alkalmazás az én szabályaim szerint számol, ezért lehet ennyi az ára. Ha azt szeretnéd, hogy ott álljak melletted, a <a href="/szemelyi-edzes/">személyi edzés</a> neked való.</p></details>
+<details><summary>Te fogod nézni a naplómat?</summary><p>Hetente személyesen nem. Az alkalmazás az én szabályaim szerint számol, ezért lehet ennyi az ára. Ha azt szeretnéd, hogy én figyeljek rád, nézd meg az <a href="/online-edzes/">online</a> vagy a <a href="/szemelyi-edzes/">személyi edzést</a>.</p></details>
 <details><summary>Kapok étrendet?</summary><p>Induláskor kalória- és fehérjekeretet kapsz, amibe a saját ételeid férnek bele. Kész étrend nem lesz benne.</p></details>
 <details><summary>Kezdőként is jó nekem?</summary><p>Igen, ha egészséges felnőtt vagy, és szeretnél fogyni vagy erősödni. Ha várandós vagy, krónikus betegséged van, vagy volt evészavarod, előbb beszélj az orvosoddal.</p></details>
 </div>

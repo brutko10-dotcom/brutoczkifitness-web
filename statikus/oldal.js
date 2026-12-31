@@ -29,6 +29,10 @@
     const a = e.target.closest('a');
     if (!a) return;
     if (a.dataset.meres) mer('kattintas', a.dataset.meres);
+    if (a.dataset.csomag) {
+      const v = document.querySelector('#jelentkezes [name=csomag]');
+      if (v) v.value = a.dataset.csomag;
+    }
     if (a.origin === location.origin && a.pathname !== location.pathname && !nemKeri && forras !== 'közvetlen') {
       const c = new URL(a.href); c.searchParams.set('forras', forras);
       if (kampany) c.searchParams.set('kampany', kampany);
@@ -66,6 +70,11 @@
     gep.addEventListener('change', valtozott);
     szamol();
   }
+
+  // ---- Telefonos menü: kívülre kattintva vagy Esc-re bezárul ----
+  const menu = document.querySelector('.menu');
+  addEventListener('click', (e) => { if (menu.open && (!menu.contains(e.target) || e.target.closest('.menu a'))) menu.open = false; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
 
   // ---- Űrlapok ----
   for (const f of document.querySelectorAll('form.urlap')) {

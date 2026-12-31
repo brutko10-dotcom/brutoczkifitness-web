@@ -4,6 +4,9 @@ import { dirname, join } from 'node:path';
 import { oldal } from './src/adatok.mjs';
 import { keret } from './src/keret.mjs';
 import kezdolap from './src/oldalak/kezdolap.mjs';
+import szolgaltatasok from './src/oldalak/szolgaltatasok.mjs';
+import online from './src/oldalak/online-edzes.mjs';
+import taplalkozas from './src/oldalak/taplalkozas.mjs';
 import szemelyi from './src/oldalak/szemelyi-edzes.mjs';
 import glp from './src/oldalak/glp-1.mjs';
 import rolam from './src/oldalak/rolam.mjs';
@@ -13,12 +16,12 @@ const ki = new URL('./dist/', import.meta.url).pathname;
 rmSync(ki, { recursive: true, force: true });
 cpSync(new URL('./statikus/', import.meta.url).pathname, ki, { recursive: true });
 
-for (const o of [kezdolap, szemelyi, glp, rolam, adatkezeles, koszonom, hianyzik]) {
+for (const o of [kezdolap, szolgaltatasok, szemelyi, online, taplalkozas, glp, rolam, adatkezeles, koszonom, hianyzik]) {
   const hova = join(ki, o.ut.endsWith('/') ? o.ut + 'index.html' : o.ut);
   mkdirSync(dirname(hova), { recursive: true });
   writeFileSync(hova, keret(o));
 }
-const kereshetok = [kezdolap, szemelyi, glp, rolam, adatkezeles];
+const kereshetok = [kezdolap, szolgaltatasok, szemelyi, online, taplalkozas, glp, rolam, adatkezeles];
 writeFileSync(join(ki, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${kereshetok.map((o) => `<url><loc>${oldal.cim}${o.ut}</loc></url>`).join('')}</urlset>`);
 writeFileSync(join(ki, 'robots.txt'), `User-agent: *\nDisallow: /admin\nSitemap: ${oldal.cim}/sitemap.xml\n`);
 console.log('Kész: dist/');

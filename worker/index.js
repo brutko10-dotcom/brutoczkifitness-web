@@ -1,10 +1,10 @@
 import { admin } from './admin.js';
 
-const OLDALAK = ['/', '/szemelyi-edzes/', '/glp-1/', '/rolam/', '/adatkezeles/', '/koszonom/'];
+const OLDALAK = ['/', '/szolgaltatasok/', '/szemelyi-edzes/', '/online-edzes/', '/taplalkozas/', '/glp-1/', '/rolam/', '/adatkezeles/', '/koszonom/'];
 const ESEMENYEK = ['megtekintes', 'belepes', 'kattintas', 'urlap-kezdes', 'urlap-kuldes'];
-const TIPUSOK = ['hozzaferes', 'szemelyi', 'glp'];
+const TIPUSOK = ['hozzaferes', 'szemelyi', 'glp', 'online', 'etkezes'];
 // A hozzájárulás szövegének változata. Ha a szöveg változik, ezt is át kell írni.
-const HOZZAJARULAS = '2026-12-30';
+const HOZZAJARULAS = '2026-12-31';
 
 export const nap = (d = new Date()) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Budapest' });
 const szoveg = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max);
@@ -38,10 +38,10 @@ async function jelentkezes(req, env) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return valasz('Ez az e-mail-cím nem tűnik jónak, nézd meg még egyszer.', 400);
   if (a.hozzajarulas !== 'igen') return valasz('A hozzájárulásod nélkül nem tudok írni neked.', 400);
   // Újabb jelentkezés ugyanarról a címről a régit frissíti, nem készül másodpéldány.
-  await env.DB.prepare(`INSERT INTO jelentkezesek (mikor, tipus, nev, email, telefon, erdeklodes, hely, uzenet, forras, kampany, hozzajarulas)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT (tipus, email) DO UPDATE SET mikor=excluded.mikor, nev=excluded.nev, telefon=excluded.telefon,
-    erdeklodes=excluded.erdeklodes, hely=excluded.hely, uzenet=excluded.uzenet, hozzajarulas=excluded.hozzajarulas`)
-    .bind(new Date().toISOString(), a.tipus, nev, email, szoveg(a.telefon, 30), szoveg(a.erdeklodes, 40), szoveg(a.hely, 40), szoveg(a.uzenet, 1500), cimke(a.forras), cimke(a.kampany), HOZZAJARULAS).run();
+  await env.DB.prepare(`INSERT INTO jelentkezesek (mikor, tipus, nev, email, telefon, csomag, erdeklodes, hely, uzenet, forras, kampany, hozzajarulas)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT (tipus, email) DO UPDATE SET mikor=excluded.mikor, nev=excluded.nev, telefon=excluded.telefon,
+    csomag=excluded.csomag, erdeklodes=excluded.erdeklodes, hely=excluded.hely, uzenet=excluded.uzenet, hozzajarulas=excluded.hozzajarulas`)
+    .bind(new Date().toISOString(), a.tipus, nev, email, szoveg(a.telefon, 30), szoveg(a.csomag, 60), szoveg(a.erdeklodes, 40), szoveg(a.hely, 40), szoveg(a.uzenet, 1500), cimke(a.forras), cimke(a.kampany), HOZZAJARULAS).run();
   return valasz(null, 200);
 }
 

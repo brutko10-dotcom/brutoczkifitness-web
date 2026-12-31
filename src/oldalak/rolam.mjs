@@ -1,4 +1,4 @@
-import { velemenyek } from '../adatok.mjs';
+import { velemenyek, szolgaltatasok } from '../adatok.mjs';
 
 export default {
   ut: '/rolam/',
@@ -8,7 +8,7 @@ export default {
 <section class="nyito">
 <div class="szo"><div><h1>Brutóczki Ádám vagyok</h1>
 <p>10 éve személyi edző, táplálkozási szakértő, és három éve testépítő versenyző. Az „attól függ” a kedvenc válaszom, de mindig elmondom, mitől.</p>
-<a class="gomb feher" href="/szemelyi-edzes/" data-meres="nyito-szemelyi">Edzenék veled</a></div></div>
+<a class="gomb" href="/szemelyi-edzes/" data-meres="nyito-szemelyi">Edzenék veled</a></div></div>
 <img src="/kepek/adam.webp" srcset="/kepek/adam-760.webp 760w, /kepek/adam.webp 1390w" sizes="(max-width: 860px) 100vw, 50vw" width="1390" height="1345" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva">
 </section>
 
@@ -33,8 +33,9 @@ export default {
 <div class="harom">${velemenyek.map((v) => `<blockquote><p>„${v.mit}”</p><footer>${v.ki}, Google-vélemény</footer></blockquote>`).join('')}</div>
 </div></section>
 
-<section class="utak">
-<a class="ut szemelyi" href="/szemelyi-edzes/" data-meres="ut-szemelyi"><h2>Eddzünk együtt</h2><p>Budapesten, az I. vagy az V. kerületben.</p><span>Megnézem a személyi edzést</span></a>
-<a class="ut glp" href="/#hozzaferes" data-meres="ut-hozzaferes"><h2>Vagy kezdd az alkalmazással</h2><p>2027 elején indul, a feliratkozók előbb kapnak hozzáférést.</p><span>Kérek korai hozzáférést</span></a>
-</section>`,
+<section class="sav ej"><div class="sor rovid"><h2>Dolgozzunk együtt</h2>
+<div class="utak">
+${szolgaltatasok.map((u) => `<a class="ut" href="${u.ut}" data-meres="ut-${u.kod}"><h3>${u.nev}</h3><p>${u.mit}</p><b>${u.ar}</b><span>${u.gomb}</span></a>`).join('\n')}
+</div>
+</div></section>`,
 };

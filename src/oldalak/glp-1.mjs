@@ -19,10 +19,10 @@ export default {
   leiras: `Három hónapos program GLP-1 gyógyszert szedőknek: személyi edző, dietetikus és klinikai szakpszichológus. Legfeljebb ${glp.letszam} fő, ${glp.ar}.`,
   gomb: ['#jelentkezes', 'Jelentkezem'],
   torzs: `
-<section class="sav kek cimsav"><div class="sor">
+<section class="sav ej cimsav"><div class="sor">
 <h1>Vigyázzunk az izmodra, amíg fogysz</h1>
 <p class="nagy">Három hónapos program azoknak, akik GLP-1 gyógyszert szednek, elkezdeni készülnek, vagy az orvosukkal egyeztetve abbahagyták. Edző, dietetikus és pszichológus segít, legfeljebb ${glp.letszam} embernek.</p>
-<a class="gomb feher" href="#jelentkezes" data-meres="nyito">Jelentkezem a programra</a>
+<a class="gomb" href="#jelentkezes" data-meres="nyito">Jelentkezem a programra</a>
 </div></section>
 
 <section class="sav"><div class="sor ket">
@@ -34,7 +34,7 @@ export default {
 <div class="oszinte"><h3>Amit nem ígérek</h3><p>Azt, hogy a gyógyszer után egy kiló sem jön vissza. Egy <a href="https://pubmed.ncbi.nlm.nih.gov/41500720/">37 vizsgálatot összesítő elemzés</a> szerint a visszahízás gyakori, és nem találtak bizonyítékot arra, hogy az életmódprogram lassítja.</p><p>Amit adok: erősítés, rendezett étkezés, követés, és olyan tudás, ami nálad marad.</p></div>
 </div></section>
 
-<section class="sav vilagos"><div class="sor">
+<section class="sav ej"><div class="sor">
 <h2>Mi van benne?</h2>
 <div class="szamok">${tartalom.map(([n, c, l]) => `<div><strong>${n}</strong><b>${c}</b><p>${l}</p></div>`).join('')}</div>
 <p>Ehhez jön a saját edzésterved, a naplód és minden héten személyes visszajelzés tőlem, két munkanapon belül.</p>
@@ -48,7 +48,7 @@ export default {
 <h3>Lesz ebből alkalmazás is?</h3><p>Tervezem. Ha már biztosat tudok mondani, itt fogod látni.</p></div>
 </div></section>
 
-<section class="sav ej" id="jelentkezes"><div class="sor ket">
+<section class="sav kek" id="jelentkezes"><div class="sor ket">
 <div><h2>Jelentkezés</h2><p class="nagy">Személyesen olvasom el, és e-mailben írok a részletekről.</p><p>Itt csak az elérhetőségedet kérem. A gyógyszeredről és az egészségedről kérlek ne írj ide semmit, azt később, védettebb formában beszéljük meg.</p></div>
 <form class="urlap" method="post" action="/api/jelentkezes" data-nev="glp">
 <input type="hidden" name="tipus" value="glp">
