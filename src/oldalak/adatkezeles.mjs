@@ -29,7 +29,7 @@ export const adatkezeles = {
 
 <h2>Ha együtt dolgozunk</h2>
 <h3>Kapcsolattartás és szerződés</h3>
-<p>Név, elérhetőség, a választott szolgáltatás, az időpontok és az edzésterved. Ezek nélkül nem tudom teljesíteni, amit vállaltam. Alapja a szerződésünk. A közös munka végétől 5 évig őrzöm azt, ami egy vitás kérdés tisztázásához kellhet, mert általában ennyi idő alatt évülnek el a követelések.</p>
+<p>Név, elérhetőség, a választott szolgáltatás, az időpontok, az edzésterved és az edzésnaplód. A napló egy táblázat a Google Drive-on, amit megosztok veled. Ezek nélkül nem tudom teljesíteni, amit vállaltam. Alapja a szerződésünk. A közös munka végétől 5 évig őrzöm azt, ami egy vitás kérdés tisztázásához kellhet, mert általában ennyi idő alatt évülnek el a követelések.</p>
 <h3>Számlázás</h3>
 <p>Név, cím, e-mail-cím, a szolgáltatás és az ára. A számlát törvény írja elő, és addig kell megőriznem, amíg az adóhatóság ellenőrizheti. Ez annak az évnek a végétől számított 5 év, amelyikben az adóról bevallást kell adnom.</p>
 <h3>Egészségügyi adatok</h3>
@@ -49,12 +49,13 @@ export const adatkezeles = {
 <h2>Ki fér még hozzá?</h2>
 <ul class="lista">
 <li><b>Cloudflare, Inc.</b> (101 Townsend St, San Francisco, USA): az oldal és az adatbázis üzemeltetője, a megbízásomból dolgozik. Az adatbázis az Európai Unióban van. A kiszolgálás közben technikai adatokat, például IP-címet is kezel, akár más országban is. Az IP-címedet az űrlapok elárasztása ellen pillanatnyilag ellenőrizzük, de nem mentjük el. Ez jogos érdekem.</li>
-<li><b>Google</b> (Google Ireland Limited, Dublin): a leveleimet a Gmailben kezelem, ezért amit e-mailben írsz, az ott is megvan.</li>
+<li><b>Google</b> (Google Ireland Limited, Dublin): a leveleimet a Gmailben, az edzésnaplókat a Google Drive-on kezelem, ezért amit e-mailben írsz vagy a naplóba beírsz, az ott is megvan.</li>
+<li><b>WhatsApp és Messenger</b> (WhatsApp Ireland Limited és Meta Platforms Ireland Limited, Dublin): az üzenetváltás és a videóhívás ezeken megy. A saját szabályaik szerint ők is kezelik az adataidat, akár az Európai Unión kívül is. Nem kötelező ezeket használnod, e-mailben is írhatsz. Leletet, diagnózist, gyógyszert itt ne küldj, azt személyesen beszéljük meg.</li>
 <li><b>Számlázz.hu</b> (KBOSS.hu Kft., 1031 Budapest, Záhony utca 7.): a számla kiállításához, ha vásárolsz.</li>
 <li><b>A könyvelőm, a bankom és az adóhatóság:</b> csak a számlázás és a fizetés adatait, annyit, amennyi a dolgukhoz kell.</li>
 </ul>
 <p>A Cloudflare és a Google az Egyesült Államokban is kezelhet adatot. Ennek alapja az EU és az USA közti adatvédelmi keretrendszer, illetve az Európai Bizottság által elfogadott szerződéses feltételek.</p>
-<p>Ha az Instagramon, a Facebookon, a TikTokon vagy a YouTube-on nézel meg, vagy ott írsz nekem, arra az adott oldal saját szabályai is érvényesek. Érzékeny dolgot inkább személyesen mondj el. Erről az oldalról ezek a szolgáltatók semmit nem kapnak, amíg rá nem kattintasz a hivatkozásukra.</p>
+<p>Ha az Instagramon, a Facebookon, a TikTokon vagy a YouTube-on nézel meg, vagy ott írsz nekem, arra az adott oldal saját szabályai is érvényesek. Erről az oldalról ezek a szolgáltatók semmit nem kapnak, amíg rá nem kattintasz a hivatkozásukra.</p>
 
 <h2>Gép nem dönt rólad</h2>
 <p>A jelentkezéseket én olvasom el, és én döntök. Nem készítek rólad hirdetési profilt.</p>
