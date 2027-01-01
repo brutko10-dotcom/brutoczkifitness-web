@@ -85,3 +85,6 @@ export const szolgaltatasok = [
   { kod: 'taplalkozas', ut: '/taplalkozas/', nev: 'Táplálkozási tanácsadás', mit: 'Életmódváltóknak és sportolóknak, online. Egy alkalomra vagy 12 hétre.', ar: ft(etkezes[0].ar) + '-tól', gomb: 'Megnézem a tanácsadást' },
   { kod: 'glp', ut: '/glp-1/', nev: 'GLP-1 program', mit: `Három hónap edzővel, dietetikussal és pszichológussal, legfeljebb ${glp.letszam} fővel.`, ar: glp.ar + ' három hónapra', gomb: 'Megnézem a programot' },
 ];
+
+// A kezdőlap nyitóképe: 'szinpad' (óriási név, kivágott színpadi alak) vagy 'portre' (a korábbi változat).
+export const nyitokep = 'szinpad';

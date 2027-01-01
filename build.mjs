@@ -20,7 +20,7 @@ rmSync(ki, { recursive: true, force: true });
 cpSync(new URL('./statikus/', import.meta.url).pathname, ki, { recursive: true });
 // A vendégek képei szándékosan nincsenek a nyilvános tárolóban, lásd README.
 const vendegek = new URL('./vendegkepek/', import.meta.url).pathname;
-if (existsSync(vendegek)) cpSync(vendegek, ki + 'kepek/vendegek/', { recursive: true });
+if (existsSync(vendegek)) cpSync(vendegek, ki + 'kepek/vendegek/', { recursive: true, filter: (f) => !/atalakulas-\d\.webp$/.test(f) });
 else console.warn('Nincs vendegkepek/ mappa: az átalakulásfotók kimaradnak.');
 
 for (const o of [kezdolap, szolgaltatasok, szemelyi, online, taplalkozas, glp, rolam, adatkezeles, feltetelek, koszonom, glpKerdesek, hianyzik]) {

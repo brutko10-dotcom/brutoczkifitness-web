@@ -22,11 +22,16 @@ export default {
 ${ajanlatok([elo, ...online])}
 </div></section>
 
-<section class="sav ej"><div class="sor ket fent">
-<div><h2>Hogyan megy?</h2>
-<ol class="lepesek"><li>Beszélünk 20 percet a céljaidról. Ez ingyenes.</li><li>Ha folytatnád, kitöltesz egy kérdőívet.</li><li>Ebből összerakom a terved, és megosztom veled a naplóddal együtt.</li><li>Edzel, vezeted a naplót, és videót küldesz a gyakorlatokról.</li><li>Átnézem, javítom, és igazítunk a terven.</li></ol></div>
+<section class="sav ej"><div class="sor kerdesek">
+<h2>Hogyan megy?</h2>
+<ol class="lepesek"><li>Beszélünk 20 percet a céljaidról. Ez ingyenes.</li><li>Ha folytatnád, kitöltesz egy kérdőívet.</li><li>Ebből összerakom a terved, és megosztom veled a naplóddal együtt.</li><li>Edzel, vezeted a naplót, és videót küldesz a gyakorlatokról.</li><li>Átnézem, javítom, és igazítunk a terven.</li></ol>
+</div></section>
+
+<section class="sav"><div class="sor ket fent">
 <div><h2>Neked való, ha</h2>
 <ul class="lista"><li>sűrű a naptárad, és nem tudsz fix időpontra járni,</li><li>teremben vagy otthon is edzenél,</li><li>fogyni, izmosodni szeretnél, vagy versenyre készülsz,</li><li>vezeted a naplót akkor is, ha nem ment jól a hét. Enélkül én sem látok semmit.</li></ul></div>
+<div><h2>Nem neked való, ha</h2>
+<ul class="lista nem"><li>csak akkor edzel, ha valaki ott áll melletted. Akkor a <a href="/szemelyi-edzes/">személyi edzés</a> jobb neked,</li><li>nem szívesen vezetsz naplót, és videót sem küldenél,</li><li>két hét alatt vársz látványos változást,</li><li>friss sérülésed vagy fájdalmad van, amit még nem látott orvos. Előbb azt nézesd meg.</li></ul></div>
 </div></section>
 ${jelentkezo({
   tipus: 'online', cim: 'Kérj egy beszélgetést', szoveg: '20 perc, ingyenes, és nem kötelez semmire. E-mailben egyeztetünk időpontot.',

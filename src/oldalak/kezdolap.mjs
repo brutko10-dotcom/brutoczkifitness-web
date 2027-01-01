@@ -1,25 +1,31 @@
-import { csomagok, felmeres, oldal, kapcsolat } from '../adatok.mjs';
+import { csomagok, felmeres, nyitokep, oldal, kapcsolat } from '../adatok.mjs';
 import { adatvedelem, ertekeles, velemenySav, arlista } from '../keret.mjs';
 import { helyszinek } from '../terkep.mjs';
 
-// Kitalált testsúlyadat a szemléltető ábrához: napi mérés és hétnapos átlag.
-const napi = [84.6, 85.3, 84.2, 84.9, 83.9, 84.8, 84.1, 83.6, 84.5, 83.8, 83.2, 84.3, 83.5, 83.0, 84.0, 83.9, 84.4, 83.1, 82.6, 83.3, 82.5, 82.9, 82.0, 82.8, 82.2, 81.7, 82.6, 81.8];
-const atlag = napi.map((_, i) => { const r = napi.slice(Math.max(0, i - 6), i + 1); return r.reduce((a, b) => a + b) / r.length; });
-const X = (i) => 14 + i * (552 / 27), Y = (v) => 20 + (85.6 - v) * 48;
-const abra = `<svg viewBox="0 0 580 236" role="img" aria-label="Négy hét testsúlya: a napi mérések ugrálnak, a heti átlag egyenletesen csökken">
-${napi.map((v, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4.5"/>`).join('')}
-<polyline points="${atlag.map((v, i) => i < 3 ? '' : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ').trim()}"/>
-</svg>`;
-
 const sorozat = (n, v) => `<div class="lepteto"><span id="s${n}c">${n}. sorozat</span><div role="group" aria-labelledby="s${n}c"><button type="button" data-lep="-1" data-s="${n}" aria-label="Kevesebb ismétlés">−</button><output id="s${n}">${v}</output><button type="button" data-lep="1" data-s="${n}" aria-label="Több ismétlés">+</button></div></div>`;
 
-export default {
-  ut: '/',
-  cim: 'Edzés és étkezés, hétről hétre hozzád igazítva | Brutoczkifitness',
-  leiras: 'Személyi edzés Budapesten, online edzés és táplálkozási tanácsadás Brutóczki Ádámmal. Személyi edzésnél ingyenes, személyes felméréssel kezdünk.',
-  ld: { '@context': 'https://schema.org', '@type': 'Person', name: 'Brutóczki Ádám', jobTitle: 'személyi edző, táplálkozási szakértő', url: oldal.cim, sameAs: [kapcsolat.instagram, kapcsolat.facebook, kapcsolat.tiktok, kapcsolat.youtube] },
-  torzs: `
-<section class="nyito">
+// Két nyitókép: a színpadi „plakát” és a korábbi, pólós portré. Váltani az adatok.mjs `nyitokep` sorával lehet.
+const plakat = `<section class="nyito plakat">
+<div class="nev" aria-hidden="true">BRUTÓCZKI</div>
+<img src="/kepek/adam-szinpad.webp" srcset="/kepek/adam-szinpad-480.webp 480w, /kepek/adam-szinpad.webp 740w" sizes="(max-width: 1000px) 92vw, 620px" width="740" height="1390" fetchpriority="high" alt="Brutóczki Ádám testépítő versenyen, a színpadon">
+<div class="szo"><h1>Edzés és étkezés, hétről hétre hozzád igazítva</h1>
+<div><p>10 éve személyi edző vagyok Budapesten. Ha személyesen edzenél velem, ingyenes felméréssel kezdünk: ${felmeres.ido} alatt átbeszéljük, mit szeretnél, és megnézzük, hol tartasz.</p>
+<a class="gomb" href="/szemelyi-edzes/#jelentkezes" data-meres="nyito-felmeres">Személyes felmérést kérek</a>
+<a class="mellek" href="#arak-roviden" data-meres="nyito-arak">Megnézem az árakat</a>
+${ertekeles}</div></div>
+</section>
+
+<section class="sav"><div class="sor ket fordit">
+<div class="portre"><img src="/kepek/adam-portre-meleg.webp" srcset="/kepek/adam-portre-meleg-560.webp 560w, /kepek/adam-portre-meleg.webp 836w" sizes="(max-width: 860px) 88vw, 530px" width="836" height="1258" loading="lazy" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva"></div>
+<div>
+<h2>Ádám vagyok, és magamon is ezt csinálom</h2>
+<p class="nagy">Személyi edző és táplálkozási szakértő, mellette testépítő versenyző. Kb. 200 emberrel dolgoztam eddig, és sokan évek múlva is visszajönnek.</p>
+<p>Akkor megy jól a közös munka, ha őszintén elmondod, mi megy és mi nem. A többit megoldjuk.</p>
+<a href="/rolam/" data-meres="rolam">Többet rólam</a>
+</div>
+</div></section>`;
+
+const portres = `<section class="nyito">
 <div class="szo"><div>
 <h1>Edzés és étkezés, hétről hétre hozzád igazítva</h1>
 <p>10 éve személyi edző vagyok Budapesten. Ha személyesen edzenél velem, ingyenes felméréssel kezdünk: ${felmeres.ido} alatt átbeszéljük, mit szeretnél, és megnézzük, hol tartasz.</p>
@@ -38,7 +44,15 @@ ${ertekeles}
 <p>Akkor megy jól a közös munka, ha őszintén elmondod, mi megy és mi nem. A többit megoldjuk.</p>
 <a href="/rolam/" data-meres="rolam">Többet rólam</a>
 </div>
-</div></section>
+</div></section>`;
+
+export default {
+  ut: '/',
+  cim: 'Edzés és étkezés, hétről hétre hozzád igazítva | Brutoczkifitness',
+  leiras: 'Személyi edzés Budapesten, online edzés és táplálkozási tanácsadás Brutóczki Ádámmal. Személyi edzésnél ingyenes, személyes felméréssel kezdünk.',
+  ld: { '@context': 'https://schema.org', '@type': 'Person', name: 'Brutóczki Ádám', jobTitle: 'személyi edző, táplálkozási szakértő', url: oldal.cim, sameAs: [kapcsolat.instagram, kapcsolat.facebook, kapcsolat.tiktok, kapcsolat.youtube] },
+  torzs: `
+${nyitokep === 'szinpad' ? plakat : portres}
 
 ${arlista('ej')}
 ${velemenySav('', true)}
@@ -59,7 +73,7 @@ ${helyszinek('ej')}
 </div></section>
 
 <section class="sav vilagos"><div class="sor ket fordit">
-<figure class="suly">${abra}<figcaption><span class="pont"></span>napi mérés <span class="vonal"></span>heti átlag <i>Kitalált adatok, négy hét</i></figcaption></figure>
+<figure class="suly"><div class="kepernyok"><img src="/kepek/alkalmazas-ma.webp" width="684" height="1178" loading="lazy" alt="Az alkalmazás napi oldala: a testsúly hétnapos átlaga grafikonon, alatta a mérés beírása"><img src="/kepek/alkalmazas-dontes.webp" width="684" height="1178" loading="lazy" alt="Az alkalmazás heti döntése: a kalóriakeret változása és az indoklása"></div><figcaption>Így néz ki most az alkalmazás, kitalált adatokkal. Indulásig még változhat.</figcaption></figure>
 <div>
 <h2>Egy rossz reggel a mérlegen még nem baj</h2>
 <p class="nagy">A napi súlyod ugrál: só, víz, alvás, menstruáció. Ezért a heti átlagot nézzük, és csak akkor nyúlunk a keretedhez, ha az tényleg megállt.</p>

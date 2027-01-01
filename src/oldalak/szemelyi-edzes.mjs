@@ -55,8 +55,18 @@ ${atalakulasok('')}
 <li>hónapokban gondolkodsz, nem két hétben.</li>
 </ul>
 </div>
-<div><h2>És mi lesz a jelentkezés után?</h2>
-<ol class="lepesek"><li>Elolvasom, amit írtál.</li><li>E-mailben válaszolok, hogy van-e szabad helyem.</li><li>Ha igen, megbeszéljük a felmérés időpontját.</li></ol></div>
+<div>
+<h2>Nem neked való, ha</h2>
+<ul class="lista nem">
+<li>két hét alatt vársz látványos változást,</li>
+<li>csak egy kész sablont szeretnél, kérdések nélkül,</li>
+<li>azt várod, hogy az edzésen kívüli részt is én oldjam meg helyetted. Segítek benne, de az a te dolgod.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="sav"><div class="sor kerdesek"><h2>És mi lesz a jelentkezés után?</h2>
+<ol class="lepesek"><li>Elolvasom, amit írtál.</li><li>E-mailben válaszolok, hogy van-e szabad helyem.</li><li>Ha igen, megbeszéljük a felmérés időpontját.</li></ol>
 </div></section>
 
 ${jelentkezo({

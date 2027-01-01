@@ -31,9 +31,15 @@ export const ertekeles = `<a class="ertekeles" href="${google.link}" data-meres=
 const idezetek = (l) => `<div class="harom">${l.map((v) => `<blockquote><p>„${v.mit}”</p><footer>${v.ki}, Google-vélemény</footer></blockquote>`).join('')}</div>`;
 // Átalakulások a mostani oldalról, név és eredmény nélkül. A GLP-1 oldalra szándékosan nem kerülnek.
 const vanKep = existsSync(new URL('../vendegkepek/', import.meta.url));
-const atalakulas = ['Férfi oldalról: előtte az edzőteremben, utána izmosabban, rúddal a kezében', 'Nő ugyanabban a virágos ruhában előtte és utána', 'Szakállas férfi előtte kabátban, utána karcsúbban, Brutóczki Fitness pólóban', 'Szemüveges férfi oldalról, előtte és utána pólóban'];
-const fotok = `<div class="atalakulas">${atalakulas.map((a, i) => `<img src="/kepek/vendegek/atalakulas-${i + 1}.webp" width="640" height="640" loading="lazy" alt="${a}">`).join('')}</div>
-<p class="apro">Balra előtte, jobbra utána. Mindenki máshonnan indult, ezért a te eredményed más lesz.</p>`;
+const atalakulas = [
+  ['férfi oldalról, az edzőteremben', 'ugyanaz a férfi izmosabban, rúddal a kezében'],
+  ['nő virágos ruhában', 'ugyanaz a nő ugyanabban a ruhában, karcsúbban'],
+  ['szakállas férfi kabátban', 'ugyanaz a férfi karcsúbban, Brutóczki Fitness pólóban'],
+  ['szemüveges férfi sötét pólóban', 'ugyanaz a férfi fehér pólóban, oldalról'],
+];
+const fel = (i, n, alt) => `<img src="/kepek/vendegek/atalakulas-${i + 1}-${n}.webp" width="400" height="700" loading="lazy" alt="${alt}">`;
+const fotok = `<div class="atalakulas">${atalakulas.map(([e, u], i) => `<div class="huzo">${fel(i, 'utana', `Utána: ${u}`)}<div class="elotte">${fel(i, 'elotte', `Előtte: ${e}`)}</div><span>Előtte</span><span>Utána</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${i + 1}. átalakulás: mennyi látsszon az előtte képből"></div>`).join('')}</div>
+<p class="apro">Húzd a vonalat jobbra vagy balra. Mindenki máshonnan indult, ezért a te eredményed más lesz.</p>`;
 export const atalakulasok = (hatter = '') => vanKep ? `<section class="sav ${hatter}"><div class="sor valtozas"><h2>Vendégeim, előtte és utána</h2>${fotok}</div></section>` : '';
 export const velemenySav = (hatter = '', kepek = false) => `
 <section class="sav ${hatter} velemeny"><div class="sor">

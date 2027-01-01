@@ -71,6 +71,9 @@
     szamol();
   }
 
+  // ---- Előtte–utána képek húzható vonallal ----
+  for (const h of document.querySelectorAll('.huzo input')) h.addEventListener('input', () => h.parentElement.style.setProperty('--h', h.value + '%'));
+
   // ---- Telefonos menü: kívülre kattintva vagy Esc-re bezárul ----
   const menu = document.querySelector('.menu');
   addEventListener('click', (e) => { if (menu.open && (!menu.contains(e.target) || e.target.closest('.menu a'))) menu.open = false; });
