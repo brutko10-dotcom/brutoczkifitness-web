@@ -19,11 +19,14 @@ export default {
   leiras: `Három hónapos program GLP-1 gyógyszert szedőknek: személyi edző, dietetikus és klinikai szakpszichológus. Legfeljebb ${glp.letszam} fő, ${glp.ar}.`,
   gomb: ['#jelentkezes', 'Jelentkezem'],
   torzs: `
-<section class="sav ej cimsav"><div class="sor">
+<section class="nyito harman">
+<div class="szo"><div>
 <h1>Vigyázzunk az izmodra, amíg fogysz</h1>
-<p class="nagy">Három hónapos program azoknak, akik GLP-1 gyógyszert szednek, elkezdeni készülnek, vagy az orvosukkal egyeztetve abbahagyták. Edző, dietetikus és pszichológus segít, legfeljebb ${glp.letszam} embernek.</p>
+<p>Három hónapos program azoknak, akik GLP-1 gyógyszert szednek, elkezdeni készülnek, vagy az orvosukkal egyeztetve abbahagyták. Edző, dietetikus és pszichológus segít, legfeljebb ${glp.letszam} embernek.</p>
 <a class="gomb" href="#jelentkezes" data-meres="nyito">Jelentkezem a programra</a>
-</div></section>
+</div></div>
+<img src="/kepek/csapat-harman.webp" srcset="/kepek/csapat-harman-680.webp 680w, /kepek/csapat-harman.webp 1122w" sizes="(max-width: 860px) 100vw, 50vw" width="1122" height="1186" fetchpriority="high" alt="Béres Enikő, Brutóczki Ádám és Böszörményi Luca egymás mellett, mosolyogva">
+</section>
 
 <section class="sav"><div class="sor ket">
 <div>

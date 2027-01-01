@@ -212,7 +212,7 @@ details p{padding-bottom:22px}
 .csapat{grid-template-columns:minmax(0,1fr);gap:32px}.csapat>div{grid-template-columns:minmax(112px,30%) minmax(0,1fr);grid-template-rows:auto 1fr}.csapat img{grid-row:1/3}
 .kerdoivsor{grid-template-columns:minmax(0,1fr)}
 .nyito{min-height:0;background:radial-gradient(90% 46% at 50% 76%,#123a9e 0,#0b2158 48%,#08102a 80%,var(--fekete) 100%)}.szo{padding:48px max(5vw,20px) 28px}
-.nyito img{width:min(88%,460px);height:auto}
+.nyito img{width:min(88%,460px);height:auto}.harman img{width:min(100%,560px)}
 .atalakulas{grid-template-columns:repeat(2,minmax(0,1fr))}.suly{order:2}.szinpad{order:2}
 .szamok{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lab .sor{grid-template-columns:repeat(2,minmax(0,1fr))}
