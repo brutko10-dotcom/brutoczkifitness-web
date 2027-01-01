@@ -45,7 +45,7 @@
   const fo = $('#fo');
   if (fo) {
     const al = $('#al'), teendok = $('#teendok'), szamlak = $('#szamlak'), uzenet = $('#uzenet');
-    let proba = 0;
+    let proba = 0, szamlaproba = 0;
     const gomb = (szoveg, osztaly, mit) => {
       const g = elem('button', szoveg, 'gomb ' + osztaly);
       g.addEventListener('click', async () => {
@@ -71,6 +71,8 @@
       teendok.replaceChildren(); szamlak.replaceChildren(...m.fizetesek.map((x, i) => szamla(m, x, i)).reverse());
       if (m.allapot === 'lemondva') { fo.textContent = 'Lemondtad az előfizetést'; al.textContent = 'Több levonás nem lesz. A már kifizetett hónap végéig dolgozunk tovább.'; return; }
       if (van && m.allapot === 'fizetve') {
+        // A számla pár másodperccel a fizetés után készül el, addig magától frissül az oldal.
+        if (['var', 'folyamatban'].includes(m.fizetesek.at(-1).szamla_allapot) && szamlaproba++ < 15) setTimeout(() => rajzol().catch(hibas), 2000);
         fo.textContent = 'Megérkezett, köszönöm!';
         al.textContent = `${m.csomag}, ${ft(m.osszeg)}${m.havi ? ' havonta' : ''}. A számlát erre a címre küldöm: ${m.email}. A kezdésről e-mailben írok.`;
         if (m.havi) {

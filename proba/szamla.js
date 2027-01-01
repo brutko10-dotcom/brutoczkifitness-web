@@ -1,6 +1,8 @@
 // Kapcsolat a Számlázz.hu automatikus felületével (Számla Agent).
 // Alaphelyzetben csak előnézetet kérünk, abból nem lesz bizonylat. Valódi kiállítás csak SZAMLAZZ_TESZTFIOK=igen mellett,
 // és az csak a Számlázz.hu-ban tesztüzembe állított fiókkal használható.
+import { kapcsolat } from '../src/adatok.mjs';
+
 const x = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const mezo = (xml, nev) => (xml.match(new RegExp(`<${nev}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${nev}>`)) || [])[1]?.trim() || '';
 export const keltezes = (iso) => new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Europe/Budapest' });
@@ -20,13 +22,22 @@ async function letezik(env, azonosito) {
   return mezo(v.szoveg, 'szamlaszam');
 }
 
+// A Számlázz.hu alapszövege fizetést kér, pedig itt a vendég már fizetett.
+const level = (m, t) => `Szia ${m.nev}!
+
+Megérkezett a befizetésed, köszönöm! Itt küldöm a számládat erről: ${t.tetel}. Már ki van fizetve, nincs vele több teendőd.
+
+Ha kérdésed van, írj nekem: ${kapcsolat.email}
+
+Ádám`;
+
 export function szamlaXml(env, f, m, t, elonezet) {
   const nap = keltezes(f.mikor), n = f.osszeg;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <xmlszamla xmlns="http://www.szamlazz.hu/xmlszamla">
 <beallitasok><szamlaagentkulcs>${x(env.SZAMLAZZ_KULCS)}</szamlaagentkulcs><eszamla>false</eszamla><szamlaLetoltes>false</szamlaLetoltes><valaszVerzio>2</valaszVerzio><szamlaKulsoAzon>${x(f.azonosito)}</szamlaKulsoAzon></beallitasok>
 <fejlec><teljesitesDatum>${nap}</teljesitesDatum><fizetesiHataridoDatum>${nap}</fizetesiHataridoDatum><fizmod>bankkártya</fizmod><penznem>HUF</penznem><szamlaNyelve>hu</szamlaNyelve><rendelesSzam>${x(f.azonosito)}</rendelesSzam><fizetve>true</fizetve>${elonezet ? '<elonezetpdf>true</elonezetpdf>' : ''}</fejlec>
-<elado></elado>
+<elado><emailTargy>${x('Számla: ' + t.tetel)}</emailTargy><emailSzoveg>${x(level(m, t))}</emailSzoveg></elado>
 <vevo><nev>${x(m.nev)}</nev><orszag>Magyarország</orszag><irsz>${x(m.irsz)}</irsz><telepules>${x(m.telepules)}</telepules><cim>${x(m.cim)}</cim><email>${x(m.email)}</email><sendEmail>${!elonezet}</sendEmail><adoalany>-1</adoalany></vevo>
 <tetelek><tetel><megnevezes>${x(t.tetel)}</megnevezes><mennyiseg>1</mennyiseg><mennyisegiEgyseg>${t.havi ? 'hó' : 'db'}</mennyisegiEgyseg><nettoEgysegar>${n}</nettoEgysegar><afakulcs>AAM</afakulcs><nettoErtek>${n}</nettoErtek><afaErtek>0</afaErtek><bruttoErtek>${n}</bruttoErtek></tetel></tetelek>
 </xmlszamla>`;
