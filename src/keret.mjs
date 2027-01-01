@@ -71,7 +71,7 @@ ${mezok}
 <label>E-mail-címed <input name="email" type="email" autocomplete="email" maxlength="160" required></label></div>
 <label>Telefonszámod, ha inkább hívjalak <input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label>
 <label>${kerdes} <textarea name="uzenet" rows="3" maxlength="1500"></textarea></label>
-${adatvedelem('Hozzájárulok, hogy Ádám a jelentkezésem miatt megkeressen.')}
+${adatvedelem('Kifejezetten hozzájárulok, hogy Ádám kezelje a jelentkezésemet, azt is, amit esetleg az egészségemről írok bele, és emiatt megkeressen.')}
 <button class="gomb">${gomb}</button>
 <p class="valasz" role="status"></p>
 </form>
@@ -115,7 +115,7 @@ ${torzs}
 <div>${logo}<p>Brutóczki Ádám e.v.<br>${kapcsolat.cim}</p></div>
 <div><a href="mailto:${kapcsolat.email}" data-meres="email">${kapcsolat.email}</a>${kozossegi}</div>
 <div>${menu.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
-<div><a href="/adatkezeles/">Adatkezelés</a><a href="${kapcsolat.aszf}">Szerződési feltételek</a><p>Ez az oldal nem használ sütit.</p></div>
+<div><a href="/adatkezeles/">Adatkezelés, impresszum</a><a href="${kapcsolat.aszf}">Szerződési feltételek</a><p>Ez az oldal nem használ sütit.</p></div>
 </div></footer>
 </body>
 </html>`;

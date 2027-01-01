@@ -11,7 +11,8 @@ import szemelyi from './src/oldalak/szemelyi-edzes.mjs';
 import glp from './src/oldalak/glp-1.mjs';
 import glpKerdesek from './src/oldalak/glp-kerdesek.mjs';
 import rolam from './src/oldalak/rolam.mjs';
-import { adatkezeles, koszonom, hianyzik } from './src/oldalak/egyeb.mjs';
+import { adatkezeles } from './src/oldalak/adatkezeles.mjs';
+import { koszonom, hianyzik } from './src/oldalak/egyeb.mjs';
 
 const ki = new URL('./dist/', import.meta.url).pathname;
 rmSync(ki, { recursive: true, force: true });

@@ -5,7 +5,7 @@ const OLDALAK = ['/', '/szolgaltatasok/', '/szemelyi-edzes/', '/online-edzes/', 
 const ESEMENYEK = ['megtekintes', 'belepes', 'kattintas', 'urlap-kezdes', 'urlap-kuldes'];
 const TIPUSOK = ['hozzaferes', 'szemelyi', 'glp', 'online', 'etkezes'];
 // A hozzájárulás szövegének változata. Ha a szöveg változik, ezt is át kell írni.
-const HOZZAJARULAS = '2026-12-31/2';
+const HOZZAJARULAS = '2027-01-01/1';
 
 export const nap = (d = new Date()) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Budapest' });
 const szoveg = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max);
