@@ -46,7 +46,7 @@ export default {
 </div></section>
 
 <section class="sav ej"><div class="sor ket">
-<div class="arak"><div><span>A teljes három hónap</span><strong>${glp.ar}</strong><i>vagy ${glp.reszlet}</i></div>
+<div class="arak"><div><span>A teljes három hónap</span><strong>${glp.ar}</strong><i>vagy két részletben, ${glp.reszlet}: az első induláskor, a második a program felénél</i></div>
 <p>A gyógyszer és az orvosi vizsgálat ára nincs benne.</p></div>
 <div><h3>Budapesten kívül élsz?</h3><p>A konzultációk online vannak, és az edzéshez is csatlakozhatsz otthonról, ha van felszerelésed.</p>
 <h3>Lesz ebből alkalmazás is?</h3><p>Tervezem. Ha már biztosat tudok mondani, itt fogod látni.</p></div>
