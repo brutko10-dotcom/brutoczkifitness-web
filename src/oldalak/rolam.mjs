@@ -11,7 +11,7 @@ export default {
 <p>10 éve személyi edző, táplálkozási szakértő, és három éve testépítő versenyző. Az „attól függ” a kedvenc válaszom, de mindig elmondom, mitől.</p>
 <a class="gomb" href="/szemelyi-edzes/#jelentkezes" data-meres="nyito-felmeres">Személyes felmérést kérek</a>
 ${ertekeles}</div></div>
-<img src="/kepek/adam-vagott.webp" srcset="/kepek/adam-vagott-560.webp 560w, /kepek/adam-vagott.webp 836w" sizes="(max-width: 860px) 88vw, 530px" width="836" height="1258" fetchpriority="high" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva">
+<img src="/kepek/adam-portre.webp" srcset="/kepek/adam-portre-560.webp 560w, /kepek/adam-portre.webp 836w" sizes="(max-width: 860px) 88vw, 530px" width="836" height="1258" fetchpriority="high" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva">
 </section>
 
 <section class="sav"><div class="sor ket">
