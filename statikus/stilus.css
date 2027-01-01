@@ -230,4 +230,5 @@ details p{padding-bottom:22px}
 .lab .sor{grid-template-columns:minmax(0,1fr)}.pont5{gap:26px}.termek{grid-template-columns:minmax(0,1fr)}.rajz text{font-size:25px;stroke-width:6px}.rajz .kis{display:none}.termek article>div{padding:22px 22px 24px}.pont5 strong{font-size:68px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:400px){.fej .logo{font-size:12.5px}.fej .gomb.kicsi{padding-inline:7px}.fej .menu summary{padding-inline:8px}}
 @media(max-width:374px){.szamok{grid-template-columns:minmax(0,1fr)}.fej .gomb{display:none}.menu{margin-left:auto}}
