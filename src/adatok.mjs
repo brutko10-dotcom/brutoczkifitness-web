@@ -48,20 +48,30 @@ export const kapcsolat = {
   instagram: 'https://www.instagram.com/brutoczkifitness/',
   facebook: 'https://www.facebook.com/brutoczkifitness',
   tiktok: 'https://www.tiktok.com/@brutoczkifitness',
+  youtube: 'https://www.youtube.com/@brutoczkifitness',
   cim: '2600 Vác, Dr. Csányi László krt. 86.',
   aszf: 'https://brutoczkifitness.com/wp-content/uploads/2026/03/ASZF_Brutoczkifitness_frissitett-1.pdf',
 };
 
 export const termek = [
-  { nev: 'Daily Fitness', hol: 'I. kerület, Pálya utca 9.' },
-  { nev: 'Fitness5 Bank Center', hol: 'V. kerület' },
+  { nev: 'Daily Fitness', hol: '1012 Budapest, Pálya utca 9.', rajz: 'daily', ut: 'https://www.google.com/maps/dir/?api=1&amp;destination=Daily+Fitness&amp;destination_place_id=ChIJ7-S-SiTcQUcRpaS2X6io4I8' },
+  { nev: 'Fitness5 Bank Center', hol: '1054 Budapest, Szabadság tér 7.', rajz: 'bank', ut: 'https://www.google.com/maps/dir/?api=1&amp;destination=Bank+Center+Fitness&amp;destination_place_id=ChIJEatewBTcQUcR9A2UWVwafhY' },
 ];
 
-// Rövid, szó szerinti részletek a Google-véleményekből.
+// A Google-adatlap nyilvános adatai. Ha frissíted, a dátumot is írd át.
+export const google = { atlag: '5,0', db: 55, mikor: '2027. január 1-jei', link: 'https://www.google.com/maps/place/?q=place_id:ChIJZS9MBgDdQUcRY-RXNVqCeWs' };
+
+// Rövid, szó szerinti részletek a Google-véleményekből. Átfogalmazni nem szabad.
 export const velemenyek = [
-  { ki: 'Ferenc', mit: 'Én utálok edzeni de még nekem is meghozta Ádám a kedvem minden alkalommal!' },
+  { ki: 'Fanni', mit: 'Szakmailag viszont nincs vicc: brutálisan felkészült, pontos, figyel minden apró részletre, és tényleg érti, mit csinál.' },
   { ki: 'Zsuzsanna', mit: 'Nem csak jó kedvűen mentem edzeni, de még meg is szerettette velem ezt a sportot.' },
-  { ki: 'Adrienn', mit: 'Hosszú távra szóló programot/útravalót kaptam tőle.' },
+  { ki: 'Ferenc', mit: 'Én utálok edzeni de még nekem is meghozta Ádám a kedvem minden alkalommal!' },
+];
+// Akik visszajöttek, vagy évekig maradtak.
+export const visszaterok = [
+  { ki: 'Adrienn', mit: 'Most nagylányommal tervezem hogy visszatérek Hozzá, ezúttal nem a fogyás, hanem az erősödés/formálodás a cél.' },
+  { ki: 'Sándor', mit: 'Már akkor is nagyon jó és hasznos edzéseket tartott nekünk, így nem volt kérdés, hogy évekkel később megkerestem őt' },
+  { ki: 'Gábor', mit: 'Ádámmal 2 évet dolgoztunk együtt, nagyon köszönöm a rengeteg humort, motivációt és a törődést' },
 ];
 
 // A négy szolgáltatás rövid bemutatása a kezdőlapon.

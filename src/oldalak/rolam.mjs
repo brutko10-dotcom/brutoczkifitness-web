@@ -1,4 +1,5 @@
-import { velemenyek, szolgaltatasok } from '../adatok.mjs';
+import { szolgaltatasok } from '../adatok.mjs';
+import { ertekeles, velemenySav } from '../keret.mjs';
 
 export default {
   ut: '/rolam/',
@@ -8,8 +9,9 @@ export default {
 <section class="nyito">
 <div class="szo"><div><h1>Brutóczki Ádám vagyok</h1>
 <p>10 éve személyi edző, táplálkozási szakértő, és három éve testépítő versenyző. Az „attól függ” a kedvenc válaszom, de mindig elmondom, mitől.</p>
-<a class="gomb" href="/szemelyi-edzes/" data-meres="nyito-szemelyi">Edzenék veled</a></div></div>
-<img src="/kepek/adam.webp" srcset="/kepek/adam-760.webp 760w, /kepek/adam.webp 1390w" sizes="(max-width: 860px) 100vw, 50vw" width="1390" height="1345" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva">
+<a class="gomb" href="/szemelyi-edzes/" data-meres="nyito-szemelyi">Edzenék veled</a>
+${ertekeles}</div></div>
+<img src="/kepek/adam-vagott.webp" srcset="/kepek/adam-vagott-560.webp 560w, /kepek/adam-vagott.webp 836w" sizes="(max-width: 860px) 88vw, 530px" width="836" height="1258" fetchpriority="high" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva">
 </section>
 
 <section class="sav"><div class="sor ket">
@@ -29,9 +31,7 @@ export default {
 <dl class="adat"><dt>Szinergia</dt><dd>Személyi edző; fitnesz-wellness instruktor</dd><dt>Powercat Training System</dt><dd>Terhelésmenedzsment</dd><dt>F&amp;G Nutrition System</dt><dd>Bizonyítékokon alapuló táplálkozási szakértő</dd></dl></div>
 </div></section>
 
-<section class="sav velemeny"><div class="sor"><h2>Akik már edzettek velem</h2>
-<div class="harom">${velemenyek.map((v) => `<blockquote><p>„${v.mit}”</p><footer>${v.ki}, Google-vélemény</footer></blockquote>`).join('')}</div>
-</div></section>
+${velemenySav('')}
 
 <section class="sav ej"><div class="sor rovid"><h2>Dolgozzunk együtt</h2>
 <div class="utak">

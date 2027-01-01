@@ -9,6 +9,8 @@ Cím: https://brutoczkifitness-web.brutoczkifitness.workers.dev
 - `src/adatok.mjs`: árak, elérhetőségek, vélemények, a végleges cím. Ezeket csak itt kell átírni.
 - `src/oldalak/`: az oldalak szövege. `src/keret.mjs`: fejléc, lábléc.
 - `statikus/`: kinézet, képek, betűk, a böngészőben futó program.
+- `src/terkep.mjs`: a két terem saját rajzú térképe, OpenStreetMap-adatból; idegen helyről semmit nem tölt be.
+- A Google-értékelések száma és átlaga a `src/adatok.mjs` fájlban van (`google`), kézzel kell frissíteni.
 - `worker/`: jelentkezések fogadása, látogatottságmérés, és az `/admin` felület.
 - `adatbazis/`: az adatbázis szerkezete (Cloudflare D1, uniós helyen).
 

@@ -1,5 +1,6 @@
 import { szemelyi, termek, oldal, berletek, projektek, hibrid } from '../adatok.mjs';
-import { artabla, jelentkezo } from '../keret.mjs';
+import { artabla, jelentkezo, ertekeles } from '../keret.mjs';
+import { helyszinek } from '../terkep.mjs';
 
 export default {
   ut: '/szemelyi-edzes/',
@@ -13,6 +14,7 @@ export default {
 <p class="nagy">Kevés embert vállalok egyszerre. Így tényleg ismerlek, és nem sablonból edzünk.</p>
 <a class="gomb" href="#jelentkezes" data-meres="nyito">Jelentkezem az első alkalomra</a>
 <a class="mellek" href="#arak" data-meres="nyito-arak">Megnézem az árakat</a>
+${ertekeles}
 </div></section>
 
 <section class="sav"><div class="sor ket">
@@ -28,10 +30,11 @@ export default {
 <div class="arak">
 <div><span>Egyéni edzés</span><strong>${szemelyi.egyeni}</strong><i>alkalmanként</i></div>
 <div><span>Páros edzés</span><strong>${szemelyi.paros}</strong><i>alkalmanként, ketten együtt</i></div>
-<h3>Itt edzünk</h3>
-${termek.map((t) => `<p><b>${t.nev}</b><br>${t.hol}</p>`).join('')}
+<a href="#helyszinek" data-meres="helyszinek">Hol edzünk? Mutatom a térképen</a>
 </div>
 </div></section>
+
+${helyszinek('')}
 
 <section class="sav ej" id="arak"><div class="sor">
 <div class="csoport"><div><h2>Alkalmak</h2><p>Kipróbálnád, vagy csak edzeni szeretnél? Annyi alkalmat veszel, amennyi belefér. Egy edzés ára mindegyiknél ugyanannyi.</p><a class="gomb" href="#jelentkezes" data-csomag="Első alkalom" data-meres="csomag-alkalom">Kezdjük az elsővel</a></div>${artabla(berletek)}</div>

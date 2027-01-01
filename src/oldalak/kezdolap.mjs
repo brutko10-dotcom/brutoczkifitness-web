@@ -1,5 +1,6 @@
-import { csomagok, velemenyek, szolgaltatasok, oldal, kapcsolat } from '../adatok.mjs';
-import { adatvedelem } from '../keret.mjs';
+import { csomagok, szolgaltatasok, oldal, kapcsolat } from '../adatok.mjs';
+import { adatvedelem, ertekeles, velemenySav } from '../keret.mjs';
+import { helyszinek } from '../terkep.mjs';
 
 // Kitalált testsúlyadat a szemléltető ábrához: napi mérés és hétnapos átlag.
 const napi = [84.6, 85.3, 84.2, 84.9, 83.9, 84.8, 84.1, 83.6, 84.5, 83.8, 83.2, 84.3, 83.5, 83.0, 84.0, 83.9, 84.4, 83.1, 82.6, 83.3, 82.5, 82.9, 82.0, 82.8, 82.2, 81.7, 82.6, 81.8];
@@ -16,7 +17,7 @@ export default {
   ut: '/',
   cim: 'Edzés és étkezés, hétről hétre hozzád igazítva | Brutoczkifitness',
   leiras: 'Magyar nyelvű edzés- és étkezéskövető készül Brutóczki Ádám személyi edző szabályai szerint. Kérj korai hozzáférést, vagy jelentkezz személyi edzésre Budapesten.',
-  ld: { '@context': 'https://schema.org', '@type': 'Person', name: 'Brutóczki Ádám', jobTitle: 'személyi edző, táplálkozási szakértő', url: oldal.cim, sameAs: [kapcsolat.instagram, kapcsolat.facebook, kapcsolat.tiktok] },
+  ld: { '@context': 'https://schema.org', '@type': 'Person', name: 'Brutóczki Ádám', jobTitle: 'személyi edző, táplálkozási szakértő', url: oldal.cim, sameAs: [kapcsolat.instagram, kapcsolat.facebook, kapcsolat.tiktok, kapcsolat.youtube] },
   torzs: `
 <section class="nyito">
 <div class="szo"><div>
@@ -24,8 +25,9 @@ export default {
 <p>Olyan alkalmazást építek, ami megmondja, mit csinálj a következő héten az edzésben és az étkezésben. Azokkal a szabályokkal, amikkel 10 éve személyi edzőként dolgozom.</p>
 <a class="gomb" href="#hozzaferes" data-meres="nyito">Kérek korai hozzáférést</a>
 <a class="mellek" href="#szolgaltatasok" data-meres="nyito-szolgaltatasok">Inkább veled dolgoznék</a>
+${ertekeles}
 </div></div>
-<img src="/kepek/adam.webp" srcset="/kepek/adam-760.webp 760w, /kepek/adam.webp 1390w" sizes="(max-width: 860px) 100vw, 50vw" width="1390" height="1345" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva" fetchpriority="high">
+<img src="/kepek/adam-vagott.webp" srcset="/kepek/adam-vagott-560.webp 560w, /kepek/adam-vagott.webp 836w" sizes="(max-width: 860px) 88vw, 530px" width="836" height="1258" fetchpriority="high" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva" fetchpriority="high">
 </section>
 
 <section class="sav proba"><div class="sor ket">
@@ -82,10 +84,8 @@ ${szolgaltatasok.map((u) => `<a class="ut" href="${u.ut}" data-meres="ut-${u.kod
 <a class="gomb" href="/szolgaltatasok/" data-meres="osszes-ar">Összes ár egy helyen</a>
 </div></section>
 
-<section class="sav ej velemeny"><div class="sor">
-<h2>Akik már edzettek velem</h2>
-<div class="harom">${velemenyek.map((v) => `<blockquote><p>„${v.mit}”</p><footer>${v.ki}, Google-vélemény</footer></blockquote>`).join('')}</div>
-</div></section>
+${velemenySav('ej')}
+${helyszinek('')}
 
 <section class="sav"><div class="sor ket fordit">
 <div class="szinpad"><img src="/kepek/szinpad-2.webp" width="393" height="590" loading="lazy" alt="Brutóczki Ádám szemből a versenyszínpadon"><img src="/kepek/szinpad-1.webp" width="393" height="590" loading="lazy" alt="Brutóczki Ádám emelt karú pózban a versenyszínpadon"></div>
