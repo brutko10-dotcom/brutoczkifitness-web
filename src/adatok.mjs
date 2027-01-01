@@ -54,12 +54,13 @@ export const kapcsolat = {
 };
 
 export const termek = [
-  { nev: 'Daily Fitness', hol: '1012 Budapest, Pálya utca 9.', rajz: 'daily', ut: 'https://www.google.com/maps/dir/?api=1&amp;destination=Daily+Fitness&amp;destination_place_id=ChIJ7-S-SiTcQUcRpaS2X6io4I8' },
-  { nev: 'Fitness5 Bank Center', hol: '1054 Budapest, Szabadság tér 7.', rajz: 'bank', ut: 'https://www.google.com/maps/dir/?api=1&amp;destination=Bank+Center+Fitness&amp;destination_place_id=ChIJEatewBTcQUcR9A2UWVwafhY' },
+  { nev: 'Daily Fitness', hol: '1012 Budapest, Pálya utca 9.', rajz: 'daily', ut: 'https://www.google.com/maps/dir/?api=1&amp;destination=Daily%20Fitness%2C%201012%20Budapest%2C%20P%C3%A1lya%20utca%209.&amp;destination_place_id=ChIJ7-S-SiTcQUcRpaS2X6io4I8' },
+  { nev: 'Fitness5 Bank Center', hol: '1054 Budapest, Szabadság tér 7.', rajz: 'bank', ut: 'https://www.google.com/maps/dir/?api=1&amp;destination=Bank%20Center%20Fitness%2C%201054%20Budapest%2C%20Szabads%C3%A1g%20t%C3%A9r%207.&amp;destination_place_id=ChIJEatewBTcQUcR9A2UWVwafhY' },
 ];
 
+// A hivatkozás a Google hivatalos formája (api=1): a place/?q=place_id: alak a telefonos alkalmazásban „nincs találat”-ot adhat.
 // A Google-adatlap nyilvános adatai. Ha frissíted, a dátumot is írd át.
-export const google = { atlag: '5,0', db: 55, mikor: '2027. január 1-jei', link: 'https://www.google.com/maps/place/?q=place_id:ChIJZS9MBgDdQUcRY-RXNVqCeWs' };
+export const google = { atlag: '5,0', db: 55, mikor: '2027. január 1-jei', link: 'https://www.google.com/maps/search/?api=1&amp;query=Brut%C3%B3czki%20%C3%81d%C3%A1m%20Szem%C3%A9lyi%20Edz%C5%91%2C%20Budapest&amp;query_place_id=ChIJZS9MBgDdQUcRY-RXNVqCeWs' };
 
 // Rövid, szó szerinti részletek a Google-véleményekből. Átfogalmazni nem szabad.
 export const velemenyek = [
