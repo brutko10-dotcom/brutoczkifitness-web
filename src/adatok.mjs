@@ -44,7 +44,7 @@ export const etkezes = [
 // Forint magyar tagolással, törhetetlen szóközzel.
 export const ft = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0Ft';
 
-export const glp = { ar: '300 000 Ft', reszlet: '3 × 100 000 Ft', letszam: 10 };
+export const glp = { ar: '300 000 Ft', reszlet: '2 × 150 000 Ft', letszam: 10 };
 
 export const kapcsolat = {
   email: 'brutoczkifitness@gmail.com',
