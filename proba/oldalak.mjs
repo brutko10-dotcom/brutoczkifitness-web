@@ -1,4 +1,4 @@
-import { ft, kapcsolat } from '../src/adatok.mjs';
+import { ft, kapcsolat, oldal } from '../src/adatok.mjs';
 import { TERMEKEK } from './termekek.js';
 
 export const megrendeles = {
@@ -17,7 +17,7 @@ export const megrendeles = {
 <div class="mezok iranyito"><label>Irányítószám <input name="irsz" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{3}" title="Négy számjegy" maxlength="4" required></label>
 <label>Település <input name="telepules" autocomplete="address-level2" maxlength="60" required></label></div>
 <label>Utca, házszám <input name="cim" autocomplete="street-address" maxlength="120" required></label>
-<label class="pipa"><input type="checkbox" name="aszf" value="igen" required><span>Elfogadom a <a href="${kapcsolat.aszf}">szerződési feltételeket</a>, és elolvastam az <a href="/adatkezeles/">adatkezelést</a>.</span></label>
+<label class="pipa"><input type="checkbox" name="aszf" value="igen" required><span>Elfogadom a <a href="${oldal.cim}${kapcsolat.aszf}">szerződési feltételeket</a>, és elolvastam az <a href="/adatkezeles/">adatkezelést</a>.</span></label>
 <label class="pipa"><input type="checkbox" name="kezdes" value="igen" required><span>Kérem, hogy a 14 napos elállási idő vége előtt elkezdjük a munkát. Tudom, hogy ha közben elállok, az addig elvégzett rész árát ki kell fizetnem.</span></label>
 <label class="pipa" id="havonta"><input type="checkbox" name="havonta" value="igen" required><span>Tudom, hogy ez havonta megújuló előfizetés: minden hónapban levonódik az ára, amíg le nem mondom.</span></label>
 <button class="gomb">Megrendelem, fizetési kötelezettséggel</button>

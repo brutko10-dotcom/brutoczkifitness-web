@@ -1,7 +1,7 @@
 import { admin } from './admin.js';
 import { valaszok } from './kerdesek.js';
 
-const OLDALAK = ['/', '/szolgaltatasok/', '/szemelyi-edzes/', '/online-edzes/', '/taplalkozas/', '/glp-1/', '/rolam/', '/adatkezeles/', '/koszonom/', '/glp-1-kerdesek/'];
+const OLDALAK = ['/', '/szolgaltatasok/', '/szemelyi-edzes/', '/online-edzes/', '/taplalkozas/', '/glp-1/', '/rolam/', '/adatkezeles/', '/szerzodesi-feltetelek/', '/koszonom/', '/glp-1-kerdesek/'];
 const ESEMENYEK = ['megtekintes', 'belepes', 'kattintas', 'urlap-kezdes', 'urlap-kuldes'];
 const TIPUSOK = ['hozzaferes', 'szemelyi', 'glp', 'online', 'etkezes'];
 // A hozzájárulás szövegének változata. Ha a szöveg változik, ezt is át kell írni.

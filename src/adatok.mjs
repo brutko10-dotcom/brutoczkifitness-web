@@ -53,7 +53,7 @@ export const kapcsolat = {
   tiktok: 'https://www.tiktok.com/@brutoczkifitness',
   youtube: 'https://www.youtube.com/@brutoczkifitness',
   cim: '2600 Vác, Dr. Csányi László krt. 86.',
-  aszf: 'https://brutoczkifitness.com/wp-content/uploads/2026/03/ASZF_Brutoczkifitness_frissitett-1.pdf',
+  aszf: '/szerzodesi-feltetelek/',
 };
 
 export const termek = [
