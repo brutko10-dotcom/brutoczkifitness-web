@@ -38,8 +38,8 @@ export const feltetelek = {
 <p>Az első edzés vagy megbeszélés előtt kell fizetni, átutalással, személyes edzésnél készpénzben is. Az oldalon nincs bankkártyás fizetés, és semmit nem vonok le tőled automatikusan.</p>
 <p>Ha az oldalon nyilvánvalóan hibás ár jelenik meg, például egy nulla lemarad, szólok, és a helyes árral te döntöd el, kéred-e.</p>
 <h3>Mit lehet részletben fizetni?</h3>
-<p>A 3 és a 4 hónapos projektet, egyénileg és párban is, valamint a 12 hetes táplálkozási tanácsadást, életmódváltóknak és élsportolóknak. Két részlet van: az első a kezdés előtt, a második a vállalt idő felénél esedékes. A másodikról díjbekérőt küldök, azt 3 naptári napon belül kell befizetni.</p>
-<p>A GLP-1 programot ${glp.reszlet} részletben is fizetheted. Hogy melyik részlet mikor esedékes, a visszaigazolásban írom le.</p>
+<p>A 3 és a 4 hónapos projektet, egyénileg és párban is, a 12 hetes táplálkozási tanácsadást, életmódváltóknak és élsportolóknak, és a GLP-1 programot. Két részlet van: az első a kezdés előtt, a második a vállalt idő felénél esedékes. A másodikról díjbekérőt küldök, azt 3 naptári napon belül kell befizetni.</p>
+<p>A GLP-1 programnál ez ${glp.reszlet}, a második részlet a három hónap felénél, vagyis másfél hónap után esedékes.</p>
 <p>Ha egy részlet nem érkezik meg időben, szólok, és a befizetésig szüneteltethetem a munkát. A szünet idejével a határidők arányosan kitolódhatnak.</p>
 
 <h2>5. Meddig érvényes a bérlet?</h2>
