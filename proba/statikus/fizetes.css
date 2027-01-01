@@ -11,3 +11,4 @@
 .lista-lap{max-width:1000px;margin:auto;padding:28px 20px 80px;display:grid;gap:22px}.lista-lap h1{font-size:34px}.lista-lap h2{font-size:23px}
 .lista-lap article{background:var(--kartya);border-radius:6px;padding:20px;display:grid;gap:10px;overflow-wrap:anywhere}.lista-lap ul{margin:0;padding-left:1.2em;display:grid;gap:10px}.lista-lap small{display:block}.lista-lap form{margin-top:8px}.gond{color:#ffb4b4}
 @media(max-width:480px){.csomag span{grid-template-columns:minmax(0,1fr)}.csomag span em{grid-row:auto;grid-column:auto;justify-self:start}.iranyito{grid-template-columns:minmax(0,1fr)}.gombok .gomb{width:100%}.szamla dl{grid-template-columns:minmax(0,1fr);gap:0}.szamla dd{margin-bottom:10px}}
+.csomag h2{font-size:19px;margin:14px 0 0;text-transform:none}.levelszoveg{white-space:pre-line;overflow-wrap:anywhere}.urlap [hidden]{display:none}

@@ -34,7 +34,8 @@ A `proba/` mappa. Külön címen, külön adatbázissal fut, az éles oldalra ne
 - Titkok nélkül játékmódban megy: a bank oldalát két gomb helyettesíti, a számla minta.
 - `STRIPE_KULCS`: csak próbakulcs (`sk_test_` vagy `rk_test_` kezdetű), éles kulccsal nem indul el. `STRIPE_ERTESITES_TITOK`: a Stripe értesítéseinek aláíró titka, az értesítések címe `/api/stripe`. Események: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted`.
 - `SZAMLAZZ_KULCS`: a Számlázz.hu Agent kulcsa. Alapból csak előnézetet kér. Bizonylatot csak `SZAMLAZZ_TESZTFIOK=igen` mellett állít ki, ezt kizárólag tesztfiókkal szabad bekapcsolni.
-- Fizetések listája: `/admin/fizetesek`. A 30 napnál régebbi próbaadatokat magától törli.
+- Két részlet (`reszlet.js`): az első fizetéskor a Stripe elmenti a kártyát, a másodikat az időzítő vonja le félidőben. 3 nappal előtte emlékeztető, elutasításnál 3 nap múlva új próba, utána szünet. A levelek csak elkészülnek, e-mail még nem megy ki. A fizetés utáni oldalon „Próba” gombokkal végig lehet lépkedni rajta.
+- Fizetések listája: `/admin/fizetesek`, itt a második részlet le is állítható. A régi próbaadatokat magától törli (30 nap, részletfizetésnél 120 nap).
 
 ## Élesítéskor
 

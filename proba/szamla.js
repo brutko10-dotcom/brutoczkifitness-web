@@ -67,7 +67,8 @@ export async function szamlaz(env, id, termek) {
     WHERE id=? AND szamla_allapot IN ('var','hiba') AND probalkozas<? RETURNING *`).bind(new Date().toISOString(), id, LEGTOBB).first();
   if (!f) return;
   const m = await env.DB.prepare('SELECT * FROM megrendelesek WHERE id=?').bind(f.megrendeles_id).first();
+  const t = termek(m.csomag);
   let ki;
-  try { ki = { ...(await kiallit(env, f, m, termek(m.csomag))), hiba: '' }; } catch (e) { ki = { allapot: 'hiba', szam: '', hiba: String(e.message).slice(0, 200) }; }
+  try { ki = { ...(await kiallit(env, f, m, f.resz ? { ...t, tetel: `${t.tetel}, ${f.resz}. részlet` } : t)), hiba: '' }; } catch (e) { ki = { allapot: 'hiba', szam: '', hiba: String(e.message).slice(0, 200) }; }
   await env.DB.prepare('UPDATE fizetesek SET szamla_allapot=?, szamlaszam=?, hiba=? WHERE id=?').bind(ki.allapot, ki.szam, ki.hiba, id).run();
 }
