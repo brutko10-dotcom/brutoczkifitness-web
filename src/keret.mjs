@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { oldal, kapcsolat, ft, google, velemenyek, visszaterok, szolgaltatasok } from './adatok.mjs';
+import { logo } from './logo.mjs';
 
 const menu = [
   ['/szolgaltatasok/', 'Szolgáltatások, árak'],
@@ -9,8 +10,6 @@ const menu = [
   ['/glp-1/', 'GLP-1 program'],
   ['/rolam/', 'Rólam'],
 ];
-
-export const logo = '<span class="logo">Brutóczki<b>Fitness</b></span>';
 
 export const adatvedelem = (extra = '') => `
 <p class="csapda" aria-hidden="true"><label>Ezt hagyd üresen <input name="weboldal" tabindex="-1" autocomplete="off"></label></p>

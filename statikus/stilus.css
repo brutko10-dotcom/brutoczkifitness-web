@@ -1,6 +1,5 @@
 @font-face{font-family:Archivo;src:url(/betu/archivo-hu.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:swap;unicode-range:U+0150-0151,U+0170-0171}
 @font-face{font-family:Archivo;src:url(/betu/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:swap;unicode-range:U+0020-014F,U+0152-016F,U+0172-017F,U+2013-2026,U+20AC,U+2212}
-@font-face{font-family:Logo;src:url(/betu/logo.woff2) format("woff2");font-weight:800;font-display:swap}
 
 /* A márka színei a brutoczkifitness.com-ról: kék, sötétkék, majdnem fekete, kártyaszürke, törtfehér. */
 :root{color-scheme:dark;--kek:#064cff;--mely:#0338c4;--ej:#0b132b;--fekete:#070c1c;--kartya:#121a33;--feher:#f8f8ff;--fenyes:#4d7dff;--link:#9dbaff;--szoveg:var(--feher);--halk:#a9b2c9;--vonal:#26304d}
@@ -41,8 +40,8 @@ b,strong,dt{font-weight:600}
 .fej nav a:hover,.menu a:hover{color:var(--link)}.fej nav [aria-current]{box-shadow:inset 0 -2px var(--fenyes)}
 .menu{display:none}
 .fej>.sor>a:first-child{text-decoration:none}
-.logo{display:inline-flex;font-family:Logo,sans-serif;font-weight:800;font-size:19px;line-height:1;text-transform:uppercase;color:var(--feher);align-items:center;gap:5px;letter-spacing:.02em}
-.logo b{background:var(--kek);color:#fff;padding:5px 7px;font-weight:800}
+.logo{display:block;width:100%;height:auto;fill:#fff}.logo .tabla{fill:var(--kek)}
+.fej .sor>a:first-child{flex:0 1 224px;min-width:0;padding-block:8px}
 
 .nyito{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:radial-gradient(58% 80% at 74% 46%,#123a9e 0,#0b2158 44%,#08102a 76%,var(--fekete) 100%);min-height:min(780px,calc(100svh - 78px))}
 .szo{display:grid;align-items:center;padding:56px clamp(24px,5vw,80px) 56px max(5vw,20px,calc((100vw - 1240px)/2))}
@@ -195,7 +194,7 @@ details p{padding-bottom:22px}
 .lab .sor{display:grid;grid-template-columns:1.8fr repeat(3,minmax(0,1.2fr));gap:32px}
 .lab .sor>div{display:grid;gap:4px;align-content:start;justify-items:start}
 .lab a{color:#fff;text-decoration:none;padding:6px 0;overflow-wrap:anywhere}.lab a:hover{text-decoration:underline}
-.lab .logo{color:#fff;margin-bottom:12px}
+.lab .logo{width:min(100%,260px);margin-bottom:12px}
 
 @media(max-width:1240px){
 .fej nav.fo{display:none}.fej .sor{gap:12px}.fej .gomb{margin-left:auto}
@@ -220,7 +219,7 @@ details p{padding-bottom:22px}
 @media(max-width:480px){
 .csapat>div{gap:14px 18px;align-items:center}.csapat img{grid-row:auto}.csapat p{grid-column:1/-1;margin:0}
 .mezok{grid-template-columns:minmax(0,1fr)}.szo .gomb,.urlap .gomb{width:100%}
-.fej .sor{gap:8px}.fej .logo{font-size:14px;gap:4px}.fej .logo b{padding:5px}.gomb.kicsi{padding:8px 10px;font-size:15px}.menu summary{padding-inline:11px;font-size:15px}
+.fej .sor{gap:8px}.gomb.kicsi{padding:8px 10px;font-size:15px}.menu summary{padding-inline:11px;font-size:15px}
 .artabla.ketto thead{position:absolute;left:-9999px}.artabla.ketto,.artabla.ketto tbody{display:block}
 .artabla.ketto tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px 0;border-bottom:1px solid var(--vonal)}
 .artabla.ketto th,.artabla.ketto td{padding:0;border:0;width:auto;text-align:left}.artabla.ketto tbody th{grid-column:1/-1}
@@ -230,5 +229,5 @@ details p{padding-bottom:22px}
 .lab .sor{grid-template-columns:minmax(0,1fr)}.pont5{gap:26px}.termek{grid-template-columns:minmax(0,1fr)}.rajz text{font-size:25px;stroke-width:6px}.rajz .kis{display:none}.termek article>div{padding:22px 22px 24px}.pont5 strong{font-size:68px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media(max-width:400px){.fej .logo{font-size:12.5px}.fej .gomb.kicsi{padding-inline:7px}.fej .menu summary{padding-inline:8px}}
+@media(max-width:400px){.fej .gomb.kicsi{padding-inline:7px}.fej .menu summary{padding-inline:8px}}
 @media(max-width:374px){.szamok{grid-template-columns:minmax(0,1fr)}.fej .gomb{display:none}.menu{margin-left:auto}}
