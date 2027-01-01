@@ -14,8 +14,11 @@ export const csomagok = {
 export const szemelyi = { egyeni: '13 500 Ft', paros: '26 000 Ft' };
 
 // Forintban, számként. Az oldal ebből írja ki az árat és az egy alkalomra jutó összeget.
+// Ádám, 2027-01-01: ingyenes, 40–50 perc, konzultáció és állapotfelmérés. Csak személyesen, és csak a személyes munkánál hívjuk fel rá a figyelmet; az online szolgáltatásoknál a 20 perces beszélgetés marad.
+export const felmeres = { nev: 'Ingyenes személyes felmérés', ido: '40–50 perc' };
+
 export const berletek = [
-  { nev: '1 alkalom', mit: 'Az első egyben próbaedzés és állapotfelmérés.', alkalom: 1, egyeni: 13500, paros: 26000 },
+  { nev: '1 alkalom', mit: 'Az első egyben próbaedzés.', alkalom: 1, egyeni: 13500, paros: 26000 },
   { nev: '8 alkalom', mit: 'Heti 2 edzés, 30 napig érvényes.', alkalom: 8, egyeni: 108000, paros: 208000 },
   { nev: '12 alkalom', mit: 'Heti 3 edzés, 30 napig érvényes.', alkalom: 12, egyeni: 162000, paros: 312000 },
   { nev: '16 alkalom', mit: 'Heti 4 edzés, 30 napig érvényes.', alkalom: 16, egyeni: 216000, paros: null },

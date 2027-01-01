@@ -1,5 +1,5 @@
 // Az oldalak összerakása a dist/ mappába. Futtatás: node build.mjs
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { oldal } from './src/adatok.mjs';
 import { keret } from './src/keret.mjs';
@@ -16,6 +16,10 @@ import { adatkezeles, koszonom, hianyzik } from './src/oldalak/egyeb.mjs';
 const ki = new URL('./dist/', import.meta.url).pathname;
 rmSync(ki, { recursive: true, force: true });
 cpSync(new URL('./statikus/', import.meta.url).pathname, ki, { recursive: true });
+// A vendégek képei szándékosan nincsenek a nyilvános tárolóban, lásd README.
+const vendegek = new URL('./vendegkepek/', import.meta.url).pathname;
+if (existsSync(vendegek)) cpSync(vendegek, ki + 'kepek/vendegek/', { recursive: true });
+else console.warn('Nincs vendegkepek/ mappa: az átalakulásfotók kimaradnak.');
 
 for (const o of [kezdolap, szolgaltatasok, szemelyi, online, taplalkozas, glp, rolam, adatkezeles, koszonom, glpKerdesek, hianyzik]) {
   const hova = join(ki, o.ut.endsWith('/') ? o.ut + 'index.html' : o.ut);

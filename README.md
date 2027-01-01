@@ -39,3 +39,7 @@ A `proba/` mappa. Külön címen, külön adatbázissal fut, az éles oldalra ne
 ## Élesítéskor
 
 `src/adatok.mjs`: a végleges cím és `eles: true`, ettől kerül ki a keresőket tiltó sor.
+
+## Vendégek képei
+
+Az átalakulásfotók nincsenek a tárolóban, mert az nyilvános. Összerakás előtt a projektkönyvtár `weboldal/vendegkepek` mappáját ide, `vendegkepek/` néven kell bemásolni. Enélkül az oldal a képek nélkül készül el.

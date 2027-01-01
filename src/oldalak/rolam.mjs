@@ -9,7 +9,7 @@ export default {
 <section class="nyito">
 <div class="szo"><div><h1>Brutóczki Ádám vagyok</h1>
 <p>10 éve személyi edző, táplálkozási szakértő, és három éve testépítő versenyző. Az „attól függ” a kedvenc válaszom, de mindig elmondom, mitől.</p>
-<a class="gomb" href="/szemelyi-edzes/" data-meres="nyito-szemelyi">Edzenék veled</a>
+<a class="gomb" href="/szemelyi-edzes/#jelentkezes" data-meres="nyito-felmeres">Személyes felmérést kérek</a>
 ${ertekeles}</div></div>
 <img src="/kepek/adam-vagott.webp" srcset="/kepek/adam-vagott-560.webp 560w, /kepek/adam-vagott.webp 836w" sizes="(max-width: 860px) 88vw, 530px" width="836" height="1258" fetchpriority="high" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva">
 </section>
@@ -35,7 +35,8 @@ ${velemenySav('')}
 
 <section class="sav ej"><div class="sor rovid"><h2>Dolgozzunk együtt</h2>
 <div class="utak">
-${szolgaltatasok.map((u) => `<a class="ut" href="${u.ut}" data-meres="ut-${u.kod}"><h3>${u.nev}</h3><p>${u.mit}</p><b>${u.ar}</b><span>${u.gomb}</span></a>`).join('\n')}
+${szolgaltatasok.map((u) => `<a class="ut" href="${u.ut}" data-meres="ut-${u.kod}"><h3>${u.nev}</h3><p>${u.mit}</p><span>${u.gomb}</span></a>`).join('\n')}
 </div>
+<a href="/szolgaltatasok/#arak" data-meres="osszes-ar">A teljes árlista</a>
 </div></section>`,
 };

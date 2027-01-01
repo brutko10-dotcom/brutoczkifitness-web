@@ -1,5 +1,5 @@
-import { csomagok, szolgaltatasok, oldal, kapcsolat } from '../adatok.mjs';
-import { adatvedelem, ertekeles, velemenySav } from '../keret.mjs';
+import { csomagok, felmeres, oldal, kapcsolat } from '../adatok.mjs';
+import { adatvedelem, ertekeles, velemenySav, arlista } from '../keret.mjs';
 import { helyszinek } from '../terkep.mjs';
 
 // Kitalált testsúlyadat a szemléltető ábrához: napi mérés és hétnapos átlag.
@@ -16,25 +16,39 @@ const sorozat = (n, v) => `<div class="lepteto"><span id="s${n}c">${n}. sorozat<
 export default {
   ut: '/',
   cim: 'Edzés és étkezés, hétről hétre hozzád igazítva | Brutoczkifitness',
-  leiras: 'Magyar nyelvű edzés- és étkezéskövető készül Brutóczki Ádám személyi edző szabályai szerint. Kérj korai hozzáférést, vagy jelentkezz személyi edzésre Budapesten.',
+  leiras: 'Személyi edzés Budapesten, online edzés és táplálkozási tanácsadás Brutóczki Ádámmal. Személyi edzésnél ingyenes, személyes felméréssel kezdünk.',
   ld: { '@context': 'https://schema.org', '@type': 'Person', name: 'Brutóczki Ádám', jobTitle: 'személyi edző, táplálkozási szakértő', url: oldal.cim, sameAs: [kapcsolat.instagram, kapcsolat.facebook, kapcsolat.tiktok, kapcsolat.youtube] },
   torzs: `
 <section class="nyito">
 <div class="szo"><div>
 <h1>Edzés és étkezés, hétről hétre hozzád igazítva</h1>
-<p>Olyan alkalmazást építek, ami megmondja, mit csinálj a következő héten az edzésben és az étkezésben. Azokkal a szabályokkal, amikkel 10 éve személyi edzőként dolgozom.</p>
-<a class="gomb" href="#hozzaferes" data-meres="nyito">Kérek korai hozzáférést</a>
-<a class="mellek" href="#szolgaltatasok" data-meres="nyito-szolgaltatasok">Inkább veled dolgoznék</a>
+<p>10 éve személyi edző vagyok Budapesten. Ha személyesen edzenél velem, ingyenes felméréssel kezdünk: ${felmeres.ido} alatt átbeszéljük, mit szeretnél, és megnézzük, hol tartasz.</p>
+<a class="gomb" href="/szemelyi-edzes/#jelentkezes" data-meres="nyito-felmeres">Személyes felmérést kérek</a>
+<a class="mellek" href="#arak-roviden" data-meres="nyito-arak">Megnézem az árakat</a>
 ${ertekeles}
 </div></div>
-<img src="/kepek/adam-vagott.webp" srcset="/kepek/adam-vagott-560.webp 560w, /kepek/adam-vagott.webp 836w" sizes="(max-width: 860px) 88vw, 530px" width="836" height="1258" fetchpriority="high" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva" fetchpriority="high">
+<img src="/kepek/adam-vagott.webp" srcset="/kepek/adam-vagott-560.webp 560w, /kepek/adam-vagott.webp 836w" sizes="(max-width: 860px) 88vw, 530px" width="836" height="1258" fetchpriority="high" alt="Brutóczki Ádám sötétkék pólóban, karba tett kézzel, mosolyogva">
 </section>
 
-<section class="sav proba"><div class="sor ket">
+<section class="sav"><div class="sor ket fordit">
+<div class="szinpad"><img src="/kepek/szinpad-2.webp" width="393" height="590" loading="lazy" alt="Brutóczki Ádám szemből a versenyszínpadon"><img src="/kepek/szinpad-1.webp" width="393" height="590" loading="lazy" alt="Brutóczki Ádám emelt karú pózban a versenyszínpadon"></div>
 <div>
-<h2>Emeljek jövő héten, vagy még ne?</h2>
+<h2>Ádám vagyok, és magamon is ezt csinálom</h2>
+<p class="nagy">Személyi edző és táplálkozási szakértő, mellette testépítő versenyző. Kb. 200 emberrel dolgoztam eddig, és sokan évek múlva is visszajönnek.</p>
+<p>Akkor megy jól a közös munka, ha őszintén elmondod, mi megy és mi nem. A többit megoldjuk.</p>
+<a href="/rolam/" data-meres="rolam">Többet rólam</a>
+</div>
+</div></section>
+
+${arlista('ej')}
+${velemenySav('', true)}
+${helyszinek('ej')}
+
+<section class="sav proba" id="alkalmazas"><div class="sor ket">
+<div>
+<h2>Magamtól csinálnám: emeljek jövő héten, vagy még ne?</h2>
 <p class="nagy">A válasz: attól függ. De azt, hogy mitől, le lehet írni.</p>
-<p>Állítsd be, hogyan ment a fekvenyomás 60 kilóval, 8–12 ismétléses tartományban. Az alkalmazás ugyanezt fogja csinálni a te naplóddal, minden gyakorlatnál.</p>
+<p>Állítsd be, hogyan ment a fekvenyomás 60 kilóval, 8–12 ismétléses tartományban. A készülő alkalmazásom ugyanezt fogja csinálni a te naplóddal, minden gyakorlatnál.</p>
 </div>
 <div class="gep" id="gep">
 <div class="lepes">${sorozat(1, 12)}${sorozat(2, 12)}${sorozat(3, 10)}</div>
@@ -74,27 +88,6 @@ ${adatvedelem('Hozzájárulok, hogy Ádám az alkalmazás indulásáról e-mailb
 <button class="gomb">Kérek korai hozzáférést</button>
 <p class="valasz" role="status"></p>
 </form>
-</div></section>
-
-<section class="sav" id="szolgaltatasok"><div class="sor rovid">
-<h2>Velem is dolgozhatsz</h2>
-<div class="utak">
-${szolgaltatasok.map((u) => `<a class="ut" href="${u.ut}" data-meres="ut-${u.kod}"><h3>${u.nev}</h3><p>${u.mit}</p><b>${u.ar}</b><span>${u.gomb}</span></a>`).join('\n')}
-</div>
-<a class="gomb" href="/szolgaltatasok/" data-meres="osszes-ar">Összes ár egy helyen</a>
-</div></section>
-
-${velemenySav('ej')}
-${helyszinek('')}
-
-<section class="sav"><div class="sor ket fordit">
-<div class="szinpad"><img src="/kepek/szinpad-2.webp" width="393" height="590" loading="lazy" alt="Brutóczki Ádám szemből a versenyszínpadon"><img src="/kepek/szinpad-1.webp" width="393" height="590" loading="lazy" alt="Brutóczki Ádám emelt karú pózban a versenyszínpadon"></div>
-<div>
-<h2>Ádám vagyok, és magamon is ezt csinálom</h2>
-<p class="nagy">Személyi edző és táplálkozási szakértő, mellette testépítő versenyző. Kb. 200 emberrel dolgoztam eddig, és sokan évek múlva is visszajönnek.</p>
-<p>Akkor megy jól a közös munka, ha őszintén elmondod, mi megy és mi nem. A többit megoldjuk.</p>
-<a class="gomb" href="/rolam/" data-meres="rolam">Többet rólam</a>
-</div>
 </div></section>
 
 <section class="sav ej"><div class="sor kerdesek">

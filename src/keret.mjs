@@ -1,4 +1,5 @@
-import { oldal, kapcsolat, ft, google, velemenyek, visszaterok } from './adatok.mjs';
+import { existsSync } from 'node:fs';
+import { oldal, kapcsolat, ft, google, velemenyek, visszaterok, szolgaltatasok } from './adatok.mjs';
 
 const menu = [
   ['/szolgaltatasok/', 'Szolgáltatások, árak'],
@@ -29,13 +30,27 @@ export const kozossegi = `<ul class="kozossegi">${Object.entries(logok).map(([k,
 const csillagok = `<svg class="csillag" viewBox="0 0 120 24" role="img" aria-label="Öt csillag">${[0, 1, 2, 3, 4].map((i) => `<path transform="translate(${i * 24})" d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/>`).join('')}</svg>`;
 export const ertekeles = `<a class="ertekeles" href="${google.link}" data-meres="google">${csillagok}<span>${google.atlag} átlag, ${google.db} Google-értékelés</span></a>`;
 const idezetek = (l) => `<div class="harom">${l.map((v) => `<blockquote><p>„${v.mit}”</p><footer>${v.ki}, Google-vélemény</footer></blockquote>`).join('')}</div>`;
-export const velemenySav = (hatter = '') => `
+// Átalakulások a mostani oldalról, név és eredmény nélkül. A GLP-1 oldalra szándékosan nem kerülnek.
+const vanKep = existsSync(new URL('../vendegkepek/', import.meta.url));
+const atalakulas = ['Férfi oldalról: előtte az edzőteremben, utána izmosabban, rúddal a kezében', 'Nő ugyanabban a virágos ruhában előtte és utána', 'Szakállas férfi előtte kabátban, utána karcsúbban, Brutóczki Fitness pólóban', 'Szemüveges férfi oldalról, előtte és utána pólóban'];
+const fotok = `<div class="atalakulas">${atalakulas.map((a, i) => `<img src="/kepek/vendegek/atalakulas-${i + 1}.webp" width="640" height="640" loading="lazy" alt="${a}">`).join('')}</div>
+<p class="apro">Balra előtte, jobbra utána. Mindenki máshonnan indult, ezért a te eredményed más lesz.</p>`;
+export const atalakulasok = (hatter = '') => vanKep ? `<section class="sav ${hatter}"><div class="sor valtozas"><h2>Vendégeim, előtte és utána</h2>${fotok}</div></section>` : '';
+export const velemenySav = (hatter = '', kepek = false) => `
 <section class="sav ${hatter} velemeny"><div class="sor">
 <div class="osszes"><div><h2>Akik már edzettek velem</h2><p>A vendégeim szavai, változtatás nélkül.</p></div>
 <div class="pont5"><strong>${google.atlag}</strong><div>${csillagok}<b>${google.db} Google-értékelés, mind ötcsillagos</b><small>${google.mikor} állapot</small><a href="${google.link}" data-meres="google">Megnézem a Google-ben</a></div></div></div>
 ${idezetek(velemenyek)}
 <h3>Van, aki évek múlva is visszajön</h3>
 ${idezetek(visszaterok)}
+${kepek && vanKep ? `<h3>Előtte és utána</h3>${fotok}` : ''}
+</div></section>`;
+
+// Visszafogott árlista: szolgáltatásonként egy sor, a részletek az árak oldalán.
+export const arlista = (hatter = '') => `
+<section class="sav ${hatter}" id="arak-roviden"><div class="sor ket arlista">
+<div><h2>Mennyibe kerül?</h2><p>Nyíltan vállalom az áraimat. Személyi edzésnél ingyenes felméréssel kezdünk, online munkánál ingyenes, 20 perces beszélgetéssel.</p><a href="/szolgaltatasok/#arak" data-meres="osszes-ar">A teljes árlista</a></div>
+<ul>${szolgaltatasok.map((u) => `<li><a href="${u.ut}" data-meres="ut-${u.kod}"><b>${u.nev}</b><span>${u.ar}</span></a></li>`).join('')}</ul>
 </div></section>`;
 
 // Ártábla egyéni és páros oszloppal. Ahol több alkalom van, kiírjuk, mennyibe jön ki egy.
@@ -62,7 +77,7 @@ ${adatvedelem('Hozzájárulok, hogy Ádám a jelentkezésem miatt megkeressen.')
 </form>
 </div></section>`;
 
-export function keret({ ut, cim, leiras, torzs, gomb = ['/#hozzaferes', 'Feliratkozom'], ld = null }) {
+export function keret({ ut, cim, leiras, torzs, gomb = ['/szemelyi-edzes/#jelentkezes', 'Felmérést kérek'], ld = null }) {
   const teljes = oldal.cim + ut;
   const linkek = menu.map(([h, t]) => `<a href="${h}"${h === ut ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<!doctype html>

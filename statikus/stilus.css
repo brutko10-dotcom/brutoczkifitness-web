@@ -116,8 +116,11 @@ figcaption i{font-style:normal;margin-left:auto}
 .ut p{max-width:44ch}.ut b{font-size:19px;font-weight:500}
 .ut span{color:var(--link);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;padding:6px 0}
 
+.arlista{align-items:start}.arlista>div{display:grid;gap:18px;justify-items:start}
+.arlista ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--vonal)}.arlista li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;padding:24px 0;border-bottom:1px solid var(--vonal);color:var(--szoveg);text-decoration:none;transition:background .15s}.arlista li a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.arlista b{font-weight:500;font-size:19px}.arlista span{color:var(--halk)}
 .melyik{list-style:none;margin:0;padding:0;border-top:1px solid var(--vonal)}
-.melyik a{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1fr);gap:4px 28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--vonal);color:var(--szoveg);text-decoration:none;transition:background .15s}
+.melyik a{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:4px 28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--vonal);color:var(--szoveg);text-decoration:none;transition:background .15s}
 .melyik a:hover{background:var(--kartya)}
 .melyik b{font-size:clamp(20px,1.9vw,26px);line-height:1.25;font-weight:500;letter-spacing:-.012em}
 .melyik span{color:var(--link);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
@@ -160,6 +163,7 @@ blockquote footer{color:var(--halk);font-size:16px}
 .pont5{display:flex;align-items:center;gap:26px}.pont5 strong{flex:none;font-size:clamp(76px,8vw,116px);line-height:.9;font-weight:400;font-stretch:112%;letter-spacing:-.05em}
 .pont5 div{display:grid;gap:4px;justify-items:start}.pont5 b{font-weight:500}.pont5 small{font-size:15px;color:var(--halk)}.pont5 a{padding:4px 0}
 .velemeny h3{font-size:clamp(23px,2.1vw,30px);margin-top:20px}
+.valtozas{display:grid;gap:32px}.atalakulas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.atalakulas img{width:100%;height:auto;border-radius:4px}.apro{color:var(--halk);font-size:16px}
 .szinpad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .szinpad img{width:100%;border-radius:4px}
 .kerdesek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,5vw,80px)}
@@ -173,7 +177,7 @@ details p{padding-bottom:22px}
 .cimsav{background:radial-gradient(60% 130% at 100% 0,#0e2f86 0,#0a1a45 45%,var(--fekete) 100%)}.cimsav .sor{gap:26px}.cimsav h1{max-width:17ch}.cimsav p{max-width:54ch}
 .arak{background:var(--kartya);border:1px solid var(--vonal);border-radius:4px;padding:clamp(24px,3vw,40px);display:grid;gap:16px}
 .arak>div{display:grid;gap:2px}.arak strong{font-size:clamp(33px,3.4vw,48px);line-height:1.15;font-weight:500;font-stretch:112%;letter-spacing:-.025em}
-.arak span{font-weight:500;font-size:17px}.arak i{font-style:normal;color:var(--halk)}.arak h3{margin-top:12px}
+.csendes>div{grid-template-columns:1fr auto;align-items:baseline;gap:2px 20px;padding-bottom:16px;border-bottom:1px solid var(--vonal)}.csendes strong{font-size:22px}.csendes i{grid-column:1/-1;font-size:16px}.arak span{font-weight:500;font-size:17px}.arak i{font-style:normal;color:var(--halk)}.arak h3{margin-top:12px}
 .lepesek{margin:0;padding-left:1.3em;display:grid;gap:14px;font-size:19px}.lepesek li::marker{font-weight:500;color:var(--link)}
 .oszinte{background:var(--kartya);border:1px solid var(--vonal);border-radius:4px;padding:clamp(24px,3vw,40px);display:grid;gap:14px}
 .oszinte small{display:block;margin-top:4px;font-size:15px;color:var(--halk)}
@@ -209,7 +213,7 @@ details p{padding-bottom:22px}
 .kerdoivsor{grid-template-columns:minmax(0,1fr)}
 .nyito{min-height:0;background:radial-gradient(90% 46% at 50% 76%,#123a9e 0,#0b2158 48%,#08102a 80%,var(--fekete) 100%)}.szo{padding:48px max(5vw,20px) 28px}
 .nyito img{width:min(88%,460px);height:auto}
-.suly{order:2}.szinpad{order:2}
+.atalakulas{grid-template-columns:repeat(2,minmax(0,1fr))}.suly{order:2}.szinpad{order:2}
 .szamok{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lab .sor{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
