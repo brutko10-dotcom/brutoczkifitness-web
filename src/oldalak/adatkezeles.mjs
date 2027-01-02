@@ -40,7 +40,7 @@ export const adatkezeles = {
 
 <h2>Képek és vélemények a vendégeimről</h2>
 <p>Előtte-utána kép, fotó vagy videó csak annak a hozzájárulásával kerülhet ki, aki látszik rajta. Külön kérdezem meg, hol jelenhet meg, felismerhető lehet-e az arca, és mellé írhatom-e a nevét vagy az eredményét. Az edzésnek nem feltétele, és senki nem kap érte rosszabb vagy jobb feltételeket.</p>
-<p>Az oldalon a nyilvános Google-értékeléseimből is idézek, keresztnévvel, változtatás nélkül. Ez jogos érdekem, mert így látod, mit mondanak rólam mások.</p>
+<p>Az oldalon a nyilvános Google-értékeléseimből is idézek rövid részleteket, változtatás nélkül, azzal a névvel és hónappal, ahogy a Google-ben is láthatók. Ez jogos érdekem, mert így látod, mit mondanak rólam mások. Ha a tiéd is köztük van, és nem szeretnéd, írj, és leveszem.</p>
 <p><b>Rajta vagy egy képen, vagy tőled idézek, és nem szeretnéd?</b> Írj a ${level} címre, indokolni nem kell. Késedelem nélkül leveszem az oldalról és a saját közösségi oldalaimról, és újra nem használom fel. Amit mások addig lementettek vagy megosztottak, azt nem tudom visszahozni, de segítek, amiben tudok.</p>
 
 <h2>Hogyan mérem a látogatottságot?</h2>
