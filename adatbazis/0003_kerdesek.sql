@@ -1,0 +1,2 @@
+ALTER TABLE jelentkezesek ADD COLUMN kulcs TEXT NOT NULL DEFAULT '';
+ALTER TABLE jelentkezesek ADD COLUMN valaszok TEXT NOT NULL DEFAULT '';
