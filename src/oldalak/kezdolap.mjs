@@ -79,10 +79,10 @@ ${helyszinek('ej')}
 </div></section>
 
 <section class="sav vilagos"><div class="sor ket fordit">
-<figure class="suly"><div class="kepernyok"><img src="/kepek/alkalmazas-ma.webp" width="684" height="1178" loading="lazy" alt="Az alkalmazás napi oldala: a testsúly hétnapos átlaga grafikonon, alatta a mérés beírása"><img src="/kepek/alkalmazas-dontes.webp" width="684" height="1178" loading="lazy" alt="Az alkalmazás heti döntése: a kalóriakeret változása és az indoklása"></div><figcaption>Így néz ki most az alkalmazás, kitalált adatokkal. Indulásig még változhat.</figcaption></figure>
+<figure class="suly"><div class="kepernyok"><img src="/kepek/alkalmazas-ma-2.webp" width="684" height="1480" loading="lazy" alt="Az alkalmazás napi oldala: a testsúly hétnapos átlaga grafikonon, alatta a mérés beírása"><img src="/kepek/alkalmazas-dontes-2.webp" width="684" height="1480" loading="lazy" alt="Az alkalmazás heti döntése: a kalóriakeret változása és az indoklása"></div><figcaption>Így néz ki most az alkalmazás, kitalált adatokkal. Indulásig még változhat.</figcaption></figure>
 <div>
 <h2>Egy rossz reggel a mérlegen még nem baj</h2>
-<p class="nagy">A napi súlyod ugrál: só, víz, alvás, menstruáció. Ezért a heti átlagot nézzük, és csak akkor nyúlunk a keretedhez, ha az tényleg megállt.</p>
+<p class="nagy">A napi súlyod ugrál: só, víz, alvás, menstruáció. Ezért a heti átlagot nézzük, és csak akkor nyúlunk a keretedhez, ha az tartósan lelassult.</p>
 <ul class="lista">
 <li><b>Kalória és fehérje.</b> Ez a kettő számít a legtöbbet, ha fogynál, és közben az izmodra is figyelnél.</li>
 <li><b>Kevés gépelés.</b> Ha macera vezetni, abbahagyod. Ezért csak azt kérem, ami tényleg kell.</li>
