@@ -7,7 +7,7 @@ const sorozat = (n, v) => `<div class="lepteto"><span id="s${n}c">${n}. sorozat<
 // A „plakát” nyitóképe kétféle alakkal készül, mellette megvan a korábbi, pólós portré. Váltani az adatok.mjs `nyitokep` sorával lehet.
 const alakok = {
   szinpad: `<img src="/kepek/adam-szinpad.webp" srcset="/kepek/adam-szinpad-480.webp 480w, /kepek/adam-szinpad.webp 740w" sizes="(max-width: 1000px) 92vw, 620px" width="740" height="1390" fetchpriority="high" alt="Brutóczki Ádám testépítő versenyen, a színpadon">`,
-  edzoterem: '<img src="/kepek/adam-edzes-2.webp" srcset="/kepek/adam-edzes-2-560.webp 560w, /kepek/adam-edzes-2.webp 1080w" sizes="(max-width: 1000px) 86vw, 500px" width="1080" height="1742" fetchpriority="high" alt="Brutóczki Ádám félmeztelenül, rövidnadrágban, az edzőteremben">',
+  edzoterem: '<img src="/kepek/adam-edzes-3.webp" srcset="/kepek/adam-edzes-3-560.webp 560w, /kepek/adam-edzes-3.webp 1080w" sizes="(max-width: 1000px) 86vw, 500px" width="1080" height="1742" fetchpriority="high" alt="Brutóczki Ádám félmeztelenül, rövidnadrágban, az edzőteremben">',
   poz: '<img src="/kepek/adam-poz.webp" srcset="/kepek/adam-poz-560.webp 560w, /kepek/adam-poz.webp 815w" sizes="(max-width: 1000px) 92vw, 560px" width="815" height="1438" fetchpriority="high" alt="Brutóczki Ádám a versenyszínpadon, egyik karja behajlítva, a másik a magasban">',
 };
 const plakat = (kep) => `<section class="nyito plakat ${kep}">

@@ -41,7 +41,7 @@ const velemeny = (v) => `<figure class="kartya"><figcaption><b class="kor" aria-
 
 // Átalakulások a mostani oldalról, név és eredmény nélkül. A GLP-1 oldalra szándékosan nem kerülnek.
 const leirasok = olvas('leirasok.json', []);
-const fel = (i, n, alt) => `<img src="/kepek/vendegek/par-${String(i + 1).padStart(2, '0')}-${n}.webp" width="540" height="720" loading="lazy" draggable="false" alt="${alt}">`;
+const fel = (i, n, alt) => `<img src="/kepek/vendegek/alak-${String(i + 1).padStart(2, '0')}-${n}.webp" width="540" height="1040" loading="lazy" draggable="false" alt="${alt}">`;
 const fotok = `${lapozo('Előtte–utána képek', leirasok.map((l, i) => `<div class="huzo">${fel(i, 'utana', `Utána: ${l}`)}<div class="elotte">${fel(i, 'elotte', `Előtte: ${l}`)}</div><span>Előtte</span><span>Utána</span>${i ? '' : '<em>Ez én vagyok</em>'}<i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${i + 1}. átalakulás: mennyi látsszon az előtte képből"></div>`), 'atalakulas')}
 <p class="apro">Húzd az ujjadat vagy az egeret a képen, és látod a változást. A nyilakkal jön a következő. Mindenki máshonnan indult, ezért a te eredményed más lesz.</p>`;
 export const atalakulasok = (hatter = '') => leirasok.length ? `<section class="sav ${hatter}"><div class="sor valtozas"><h2>Vendégeim, előtte és utána</h2>${fotok}</div></section>` : '';
