@@ -2,7 +2,9 @@ import { csomagok, felmeres, nyitokep, oldal, kapcsolat } from '../adatok.mjs';
 import { adatvedelem, ertekeles, velemenySav, arlista } from '../keret.mjs';
 import { helyszinek } from '../terkep.mjs';
 
-const sorozat = (n, v) => `<div class="lepteto"><span id="s${n}c">${n}. sorozat</span><div role="group" aria-labelledby="s${n}c"><button type="button" data-lep="-1" data-s="${n}" aria-label="Kevesebb ismétlés">−</button><output id="s${n}">${v}</output><button type="button" data-lep="1" data-s="${n}" aria-label="Több ismétlés">+</button></div></div>`;
+// Egy sorozat a próbagépben: súly, ismétlés és a végén maradt tartalék, Ádám skálájával (D-079). A szövegeket és színeket az oldal.js adja.
+const leptet = (mi, n, nev, v, kevesebb, tobb) => `<div class="lepteto ${mi}"><span id="${mi}${n}c">${nev}</span><div role="group" aria-labelledby="sor${n}c ${mi}${n}c"><button type="button" data-lep="-1" data-mi="${mi}" data-s="${n}" aria-label="${kevesebb}">−</button><output id="${mi}${n}">${v}</output><button type="button" data-lep="1" data-mi="${mi}" data-s="${n}" aria-label="${tobb}">+</button></div></div>`;
+const sorozat = (n, kg, ism, tart, szoveg) => `<div class="sorozat"><b id="sor${n}c">${n}. sorozat</b>${leptet('kg', n, 'Súly, kg', kg, 'Kisebb súly', 'Nagyobb súly')}${leptet('ism', n, 'Ismétlés', ism, 'Kevesebb ismétlés', 'Több ismétlés')}${leptet('tart', n, 'Mennyi maradt még benned?', `<b>${tart}</b> <span>${szoveg}</span>`, 'Kevesebb maradt', 'Több maradt')}</div>`;
 
 // A nyitókép Ádám választása (D-077). Tartalék a korábbi, pólós portré: az adatok.mjs `nyitokep` sorával váltható.
 const alakok = {
@@ -65,13 +67,12 @@ ${helyszinek('ej')}
 <div>
 <h2>Magamtól csinálnám: emeljek jövő héten, vagy még ne?</h2>
 <p class="nagy">A válasz: attól függ. De azt, hogy mitől, le lehet írni.</p>
-<p>Állítsd be, hogyan ment a fekvenyomás 60 kilóval, 8–12 ismétléses tartományban. A készülő alkalmazásom ugyanezt fogja csinálni a te naplóddal, minden gyakorlatnál.</p>
+<p>Állítsd be, hogyan ment a fekvenyomás 8–12 ismétléses tartományban: mekkora súllyal, hány ismétléssel, és mennyi maradt még benned a végén. A készülő alkalmazásom ugyanezt fogja csinálni a te naplóddal, minden gyakorlatnál.</p>
 </div>
 <div class="gep" id="gep">
-<div class="lepes">${sorozat(1, 12)}${sorozat(2, 12)}${sorozat(3, 10)}</div>
-<fieldset><legend>Magabiztos voltál a súllyal?</legend><label><input type="radio" name="biztos" value="1" checked><span>Igen</span></label><label><input type="radio" name="biztos" value="0"><span>Még nem</span></label></fieldset>
+<div class="lepes">${sorozat(1, 60, 12, '2', 'Biztosan ment volna még 2')}${sorozat(2, 60, 12, '1,5', '1 biztosan, talán 2')}${sorozat(3, 60, 10, '1', 'Biztosan ment volna még 1')}</div>
 <fieldset><legend>Milyen heted volt?</legend><label><input type="radio" name="het" value="1" checked><span>Átlagos</span></label><label><input type="radio" name="het" value="0"><span>Fárasztó, stresszes</span></label></fieldset>
-<div class="eredmeny" aria-live="polite"><p>Jövő héten</p><strong id="ered">60 kg, 3 × 12 a cél</strong><p id="miert">Két sorozatban már megvan a 12. Marad a súly, és a harmadikat is felhozzuk.</p></div>
+<div class="eredmeny" aria-live="polite"><p>Jövő héten</p><strong id="ered">60 kg, legalább 3 × 11</strong><p id="miert">Két sorozatban már megvan a 12. Marad a súly, a többit is felhozzuk.</p></div>
 </div>
 </div></section>
 

@@ -43,32 +43,50 @@
   // ---- Súlyemelési példa ----
   const gep = document.getElementById('gep');
   if (gep) {
-    const s = [12, 12, 10];
+    // Sorozatonként állítható a súly, az ismétlés és a tartalékismétlés. Eltérő súlyoknál a legnehezebb a mérce.
+    const SKALA = [['Maximum, biztosan nem ment volna több', '#c00000'], ['Talán ment volna még 1', '#cf2c17'], ['Biztosan ment volna még 1', '#dd4a22'], ['1 biztosan, talán 2', '#e4732f'], ['Biztosan ment volna még 2', '#ee9444'], ['2 biztosan, talán 3', '#f3b554'], ['Biztosan ment volna még 3', '#fbd966'], ['3 biztosan, talán 4', '#bccb5e'], ['Biztosan ment volna még 4', '#82b353'], ['4 biztosan, talán 5', '#419d49'], ['Biztosan ment volna még 5', '#008a3e']];
+    const s = [{ kg: 60, ism: 12, tart: 2 }, { kg: 60, ism: 12, tart: 1.5 }, { kg: 60, ism: 10, tart: 1 }];
+    const HATAR = { kg: [50, 150, 2.5], ism: [4, 15, 1], tart: [0, 5, 0.5] };
+    const ir = (x) => String(x).replace('.', ',');
     let hasznalta = false;
+    const rajzol = () => s.forEach((x, i) => {
+      document.getElementById('kg' + (i + 1)).textContent = ir(x.kg);
+      document.getElementById('ism' + (i + 1)).textContent = x.ism;
+      const t = document.getElementById('tart' + (i + 1)), [szoveg, szin] = SKALA[x.tart * 2];
+      t.firstElementChild.textContent = ir(x.tart);
+      t.lastElementChild.textContent = szoveg;
+      t.parentElement.style.setProperty('--szin', szin);
+    });
     const szamol = () => {
-      const biztos = gep.querySelector('[name=biztos]:checked').value === '1';
       const jo = gep.querySelector('[name=het]:checked').value === '1';
-      const kesz = s.filter((x) => x >= 12).length, keves = s.some((x) => x < 8);
-      let e = '60 kg, 3 × 12 a cél', m;
-      if (!jo) { e = '60 kg, marad a súly'; m = 'Fárasztó hét volt, ilyenkor nem erőltetjük. Ez nem elakadás, jövő héten újra megnézzük.'; }
-      else if (kesz === 3 && biztos) { e = '62,5 kg, 3 × 8 a cél'; m = 'Mindhárom sorozatban megvan a 12, és magabiztos is vagy. Jöhet a következő lépcső, onnan építjük újra.'; }
-      else if (kesz === 3) { e = '60 kg, 3 × 12 még egyszer'; m = 'Az ismétlés megvan, a magabiztosság még nem. Előbb legyen a tiéd ez a súly.'; }
-      else if (keves) { e = '60 kg, 3 × 8 a cél'; m = 'Még nincs meg minden sorozatban a 8. Marad a súly, előbb a tartomány alját szedjük össze.'; }
+      const kg = Math.max(...s.map((x) => x.kg)), nehez = s.filter((x) => x.kg === kg);
+      const min = Math.min(...nehez.map((x) => x.ism)), kesz = nehez.filter((x) => x.ism >= 12).length;
+      const maradt = nehez[nehez.length - 1].tart;
+      const cel = (plusz) => { const c = Math.max(8, Math.min(12, min + plusz)); return ir(kg) + ' kg, ' + (c === 12 ? '3 × 12 a cél' : 'legalább 3 × ' + c); };
+      let e = cel(1), m;
+      if (!jo) { e = ir(kg) + ' kg, marad a súly'; m = 'Fárasztó hét volt, ilyenkor nem erőltetjük. Ez nem elakadás, jövő héten újra megnézzük.'; }
+      else if (kesz === 3 && maradt >= 1) { e = ir(kg + 2.5) + ' kg, 3 × 8 a cél'; m = 'Mindhárom sorozatban megvan a 12, és a végén még maradt benned. Jöhet a következő lépcső, onnan építjük újra.'; }
+      else if (kesz === 3) { e = ir(kg) + ' kg, 3 × 12 még egyszer'; m = 'Az ismétlés megvan, de az utolsó sorozat végén már nem maradt benned biztosan még egy. Előbb legyen a tiéd ez a súly.'; }
+      else if (nehez.length < 3 && min >= 8) m = 'A legnehezebb súly a mérce, és ezzel még csak ' + (nehez.length === 2 ? 'két' : 'egy') + ' sorozatod van. Előbb legyen meg mindhárom.';
+      else if (maradt >= 3) { e = cel(2); m = 'Maradt még benned ' + ir(maradt) + ' ismétlés. Marad a súly, de bátrabban mehetsz az ismétlésszámmal.'; }
+      else if (min < 8) m = 'Még nincs meg minden sorozatban a 8. Marad a súly, előbb a tartomány alját szedjük össze.';
       else m = kesz ? (kesz === 2 ? 'Két' : 'Egy') + ' sorozatban már megvan a 12. Marad a súly, a többit is felhozzuk.' : 'Jó helyen vagy a 8 és 12 között. Marad a súly, most az ismétlésszámot növeljük.';
       document.getElementById('ered').textContent = e;
       document.getElementById('miert').textContent = m;
     };
-    const valtozott = () => { szamol(); if (!hasznalta) { hasznalta = true; mer('kattintas', 'pelda-kiprobalva'); } };
+    const valtozott = () => { rajzol(); szamol(); if (!hasznalta) { hasznalta = true; mer('kattintas', 'pelda-kiprobalva'); } };
     gep.addEventListener('click', (e) => {
       const b = e.target.closest('[data-lep]');
       if (!b) return;
-      const n = b.dataset.s - 1;
-      s[n] = Math.min(12, Math.max(4, s[n] + +b.dataset.lep));
-      document.getElementById('s' + b.dataset.s).textContent = s[n];
+      const n = b.dataset.s - 1, mi = b.dataset.mi, [also, felso, lepes] = HATAR[mi], regi = s[n][mi];
+      const uj = Math.min(felso, Math.max(also, regi + b.dataset.lep * lepes));
+      // A súly a következő, eddig ugyanakkora súlyú sorozatokra is átmegy, hogy ne kelljen háromszor állítani.
+      if (mi === 'kg') for (let i = n; i < 3 && s[i].kg === regi; i++) s[i].kg = uj;
+      else s[n][mi] = uj;
       valtozott();
     });
     gep.addEventListener('change', valtozott);
-    szamol();
+    rajzol(); szamol();
   }
 
   // ---- Előtte–utána képek húzható vonallal ----
