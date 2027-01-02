@@ -43,4 +43,4 @@ A `proba/` mappa. Külön címen, külön adatbázissal fut, az éles oldalra ne
 
 ## Vendégek képei
 
-Az átalakulásfotók nincsenek a tárolóban, mert az nyilvános. Összerakás előtt a projektkönyvtár `weboldal/vendegkepek` mappáját ide, `vendegkepek/` néven kell bemásolni. Enélkül az oldal a képek nélkül készül el.
+Az átalakulásfotók nincsenek a tárolóban, mert az nyilvános. Összerakás előtt a projektkönyvtár `weboldal/vendegkepek` mappáját ide, `vendegkepek/` néven kell bemásolni. Enélkül az oldal a képek nélkül készül el. Ugyanitt van a `leirasok.json` (képleírások) és a `velemenyek.json` (a Google-vélemények teljes névvel, dátummal, Ádám válaszával); ha hiányzik, rövid, keresztneves lista látszik. Ezek sem kerülhetnek a tárolóba.

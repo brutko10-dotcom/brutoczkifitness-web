@@ -1,5 +1,5 @@
-import { existsSync } from 'node:fs';
-import { oldal, kapcsolat, ft, google, velemenyek, visszaterok, szolgaltatasok } from './adatok.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { oldal, kapcsolat, ft, google, velemenyek, szolgaltatasok } from './adatok.mjs';
 import { logo } from './logo.mjs';
 
 const menu = [
@@ -28,27 +28,29 @@ export const kozossegi = `<ul class="kozossegi">${Object.entries(logok).map(([k,
 // Google-értékelések: rövid sor a nyitó részekhez, és a teljes sáv a véleményekkel.
 const csillagok = `<svg class="csillag" viewBox="0 0 120 24" role="img" aria-label="Öt csillag">${[0, 1, 2, 3, 4].map((i) => `<path transform="translate(${i * 24})" d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/>`).join('')}</svg>`;
 export const ertekeles = `<a class="ertekeles" href="${google.link}" data-meres="google">${csillagok}<span>${google.atlag} átlag, ${google.db} Google-értékelés</span></a>`;
-const idezetek = (l) => `<div class="harom">${l.map((v) => `<blockquote><p>„${v.mit}”</p><footer>${v.ki}, Google-vélemény</footer></blockquote>`).join('')}</div>`;
+// Lapozható sor: telefonon ujjal húzható, számítógépen nyilakkal is. A nyilakat az oldal.js kelti életre.
+const lapozo = (nev, lapok, oszt) => `<div class="lapozo ${oszt}"><ul class="lapok" tabindex="0" aria-label="${nev}">${lapok.map((l) => `<li>${l}</li>`).join('')}</ul><div class="lapoz"><button type="button" data-lapoz="-1" aria-label="Előző"></button><span>1 / ${lapok.length}</span><button type="button" data-lapoz="1" aria-label="Következő"></button></div></div>`;
+
+// Vendégek képei és teljes neve: csak a kitett oldalon vannak, a nyilvános tárolóban nincsenek (lásd README).
+const mappa = new URL('../vendegkepek/', import.meta.url);
+const olvas = (f, kulonben) => existsSync(new URL(f, mappa)) ? JSON.parse(readFileSync(new URL(f, mappa), 'utf8')) : kulonben;
+
+const g = '<svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>';
+const monogram = (n) => n.split(/[ -]/).slice(0, 2).map((s) => s[0]).join('');
+const velemeny = (v) => `<figure class="kartya"><figcaption><b class="kor" aria-hidden="true">${monogram(v.ki)}</b><div><strong>${v.ki}</strong><small>${g}Google-értékelés${v.mikor ? `, ${v.mikor}` : ''}</small></div></figcaption>${csillagok}<blockquote>„${v.mit}”</blockquote>${v.valasz ? `<p class="felelet"><b>Ádám válasza</b>${v.valasz}</p>` : ''}</figure>`;
+
 // Átalakulások a mostani oldalról, név és eredmény nélkül. A GLP-1 oldalra szándékosan nem kerülnek.
-const vanKep = existsSync(new URL('../vendegkepek/', import.meta.url));
-const atalakulas = [
-  ['férfi oldalról, az edzőteremben', 'ugyanaz a férfi izmosabban, rúddal a kezében'],
-  ['nő virágos ruhában', 'ugyanaz a nő ugyanabban a ruhában, karcsúbban'],
-  ['szakállas férfi kabátban', 'ugyanaz a férfi karcsúbban, Brutóczki Fitness pólóban'],
-  ['szemüveges férfi sötét pólóban', 'ugyanaz a férfi fehér pólóban, oldalról'],
-];
-const fel = (i, n, alt) => `<img src="/kepek/vendegek/atalakulas-${i + 1}-${n}.webp" width="400" height="700" loading="lazy" alt="${alt}">`;
-const fotok = `<div class="atalakulas">${atalakulas.map(([e, u], i) => `<div class="huzo">${fel(i, 'utana', `Utána: ${u}`)}<div class="elotte">${fel(i, 'elotte', `Előtte: ${e}`)}</div><span>Előtte</span><span>Utána</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${i + 1}. átalakulás: mennyi látsszon az előtte képből"></div>`).join('')}</div>
-<p class="apro">Húzd a vonalat jobbra vagy balra. Mindenki máshonnan indult, ezért a te eredményed más lesz.</p>`;
-export const atalakulasok = (hatter = '') => vanKep ? `<section class="sav ${hatter}"><div class="sor valtozas"><h2>Vendégeim, előtte és utána</h2>${fotok}</div></section>` : '';
+const leirasok = olvas('leirasok.json', []);
+const fel = (i, n, alt) => `<img src="/kepek/vendegek/ref-${String(i + 1).padStart(2, '0')}-${n}.webp" width="540" height="720" loading="lazy" draggable="false" alt="${alt}">`;
+const fotok = `${lapozo('Előtte–utána képek', leirasok.map((l, i) => `<div class="huzo">${fel(i, 'utana', `Utána: ${l}`)}<div class="elotte">${fel(i, 'elotte', `Előtte: ${l}`)}</div><span>Előtte</span><span>Utána</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${i + 1}. átalakulás: mennyi látsszon az előtte képből"></div>`), 'atalakulas')}
+<p class="apro">A fehér körrel húzhatod a két kép határát. Mindenki máshonnan indult, ezért a te eredményed más lesz.</p>`;
+export const atalakulasok = (hatter = '') => leirasok.length ? `<section class="sav ${hatter}"><div class="sor valtozas"><h2>Vendégeim, előtte és utána</h2>${fotok}</div></section>` : '';
 export const velemenySav = (hatter = '', kepek = false) => `
 <section class="sav ${hatter} velemeny"><div class="sor">
-<div class="osszes"><div><h2>Akik már edzettek velem</h2><p>A vendégeim szavai, változtatás nélkül.</p></div>
+<div class="osszes"><div><h2>Akik már edzettek velem</h2><p>A vendégeim szavai, ahogy a Google-ben leírták. Van, aki évek múlva is visszajön.</p></div>
 <div class="pont5"><strong>${google.atlag}</strong><div>${csillagok}<b>${google.db} Google-értékelés, mind ötcsillagos</b><small>${google.mikor} állapot</small><a href="${google.link}" data-meres="google">Megnézem a Google-ben</a></div></div></div>
-${idezetek(velemenyek)}
-<h3>Van, aki évek múlva is visszajön</h3>
-${idezetek(visszaterok)}
-${kepek && vanKep ? `<h3>Előtte és utána</h3>${fotok}` : ''}
+${lapozo('Google-vélemények', olvas('velemenyek.json', velemenyek).map(velemeny), 'szavak')}
+${kepek && leirasok.length ? `<h3>Előtte és utána</h3>${fotok}` : ''}
 </div></section>`;
 
 // Visszafogott árlista: szolgáltatásonként egy sor, a részletek az árak oldalán.

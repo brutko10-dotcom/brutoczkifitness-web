@@ -66,15 +66,10 @@ export const termek = [
 export const google = { atlag: '5,0', db: 55, mikor: '2027. január 1-jei', link: 'https://www.google.com/maps/search/?api=1&amp;query=Brut%C3%B3czki%20%C3%81d%C3%A1m%20Szem%C3%A9lyi%20Edz%C5%91%2C%20Budapest&amp;query_place_id=ChIJZS9MBgDdQUcRY-RXNVqCeWs' };
 
 // Rövid, szó szerinti részletek a Google-véleményekből. Átfogalmazni nem szabad.
+// A teljes név, a dátum és Ádám válasza a vendegkepek/velemenyek.json fájlban van (nincs a nyilvános tárolóban). Ha az hiányzik, ez a rövid lista látszik.
 export const velemenyek = [
   { ki: 'Fanni', mit: 'Szakmailag viszont nincs vicc: brutálisan felkészült, pontos, figyel minden apró részletre, és tényleg érti, mit csinál.' },
-  { ki: 'Zsuzsanna', mit: 'Nem csak jó kedvűen mentem edzeni, de még meg is szerettette velem ezt a sportot.' },
   { ki: 'Ferenc', mit: 'Én utálok edzeni de még nekem is meghozta Ádám a kedvem minden alkalommal!' },
-];
-// Akik visszajöttek, vagy évekig maradtak.
-export const visszaterok = [
-  { ki: 'Adrienn', mit: 'Most nagylányommal tervezem hogy visszatérek Hozzá, ezúttal nem a fogyás, hanem az erősödés/formálodás a cél.' },
-  { ki: 'Sándor', mit: 'Már akkor is nagyon jó és hasznos edzéseket tartott nekünk, így nem volt kérdés, hogy évekkel később megkerestem őt' },
   { ki: 'Gábor', mit: 'Ádámmal 2 évet dolgoztunk együtt, nagyon köszönöm a rengeteg humort, motivációt és a törődést' },
 ];
 
@@ -86,5 +81,5 @@ export const szolgaltatasok = [
   { kod: 'glp', ut: '/glp-1/', nev: 'GLP-1 program', mit: `Három hónap edzővel, dietetikussal és pszichológussal, legfeljebb ${glp.letszam} fővel.`, ar: glp.ar + ' három hónapra', gomb: 'Megnézem a programot' },
 ];
 
-// A kezdőlap nyitóképe: 'szinpad' (óriási név, kivágott színpadi alak) vagy 'portre' (a korábbi változat).
-export const nyitokep = 'szinpad';
+// A kezdőlap nyitóképe: 'edzoterem' (óriási név, edzőtermi kép derékig), 'szinpad' (ugyanez a színpadi alakkal) vagy 'portre' (a pólós változat).
+export const nyitokep = 'edzoterem';

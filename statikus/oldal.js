@@ -72,7 +72,38 @@
   }
 
   // ---- Előtte–utána képek húzható vonallal ----
-  for (const h of document.querySelectorAll('.huzo input')) h.addEventListener('input', () => h.parentElement.style.setProperty('--h', h.value + '%'));
+  // Előtte–utána: a határt a fehér fogantyúval lehet húzni (egérrel a kép bármely pontján), így telefonon a képen végighúzva lapozni lehet.
+  for (const d of document.querySelectorAll('.huzo')) {
+    const h = d.querySelector('input');
+    const rajzol = () => d.style.setProperty('--h', h.value + '%');
+    const ide = (e) => { const r = d.getBoundingClientRect(); h.value = (e.clientX - r.left) / r.width * 100; rajzol(); };
+    h.addEventListener('input', rajzol);
+    d.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' && e.target.tagName !== 'I') return;
+      if (e.button) return;
+      d.setPointerCapture(e.pointerId); ide(e);
+      d.addEventListener('pointermove', ide);
+      const vege = () => { for (const n of ['pointerup', 'pointercancel']) d.removeEventListener(n, vege); d.removeEventListener('pointermove', ide); };
+      d.addEventListener('pointerup', vege); d.addEventListener('pointercancel', vege);
+    });
+  }
+
+  // Lapozható sorok: nyilak és számláló.
+  for (const l of document.querySelectorAll('.lapozo')) {
+    const sor = l.querySelector('.lapok'), ki = l.querySelector('.lapoz span'), [elozo, kovetkezo] = l.querySelectorAll('button'), db = sor.children.length;
+    const lepes = () => sor.children[1].offsetLeft - sor.children[0].offsetLeft;
+    const frissit = () => {
+      const hany = Math.max(1, Math.floor((sor.clientWidth + 20) / lepes())), elso = Math.round(sor.scrollLeft / lepes()) + 1, vege = sor.scrollLeft + sor.clientWidth >= sor.scrollWidth - 4;
+      const tol = vege ? db - hany + 1 : elso;
+      ki.textContent = hany > 1 ? `${tol}–${tol + hany - 1} / ${db}` : `${tol} / ${db}`;
+      elozo.disabled = sor.scrollLeft < 4; kovetkezo.disabled = vege;
+    };
+    for (const g of [elozo, kovetkezo]) g.addEventListener('click', () => {
+      const hany = Math.max(1, Math.floor((sor.clientWidth + 20) / lepes()));
+      sor.scrollBy({ left: g.dataset.lapoz * hany * lepes(), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    });
+    sor.addEventListener('scroll', frissit, { passive: true }); addEventListener('resize', frissit); frissit();
+  }
 
   // ---- Telefonos menü: kívülre kattintva vagy Esc-re bezárul ----
   const menu = document.querySelector('.menu');

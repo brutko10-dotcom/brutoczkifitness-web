@@ -4,10 +4,14 @@ import { helyszinek } from '../terkep.mjs';
 
 const sorozat = (n, v) => `<div class="lepteto"><span id="s${n}c">${n}. sorozat</span><div role="group" aria-labelledby="s${n}c"><button type="button" data-lep="-1" data-s="${n}" aria-label="Kevesebb ismétlés">−</button><output id="s${n}">${v}</output><button type="button" data-lep="1" data-s="${n}" aria-label="Több ismétlés">+</button></div></div>`;
 
-// Két nyitókép: a színpadi „plakát” és a korábbi, pólós portré. Váltani az adatok.mjs `nyitokep` sorával lehet.
-const plakat = `<section class="nyito plakat">
+// A „plakát” nyitóképe kétféle alakkal készül, mellette megvan a korábbi, pólós portré. Váltani az adatok.mjs `nyitokep` sorával lehet.
+const alakok = {
+  szinpad: `<img src="/kepek/adam-szinpad.webp" srcset="/kepek/adam-szinpad-480.webp 480w, /kepek/adam-szinpad.webp 740w" sizes="(max-width: 1000px) 92vw, 620px" width="740" height="1390" fetchpriority="high" alt="Brutóczki Ádám testépítő versenyen, a színpadon">`,
+  edzoterem: '<img src="/kepek/adam-edzes.webp" width="570" height="738" fetchpriority="high" alt="Brutóczki Ádám félmeztelenül az edzőteremben, derékig">',
+};
+const plakat = `<section class="nyito plakat ${nyitokep}">
 <div class="nev" aria-hidden="true">BRUTÓCZKI</div>
-<img src="/kepek/adam-szinpad.webp" srcset="/kepek/adam-szinpad-480.webp 480w, /kepek/adam-szinpad.webp 740w" sizes="(max-width: 1000px) 92vw, 620px" width="740" height="1390" fetchpriority="high" alt="Brutóczki Ádám testépítő versenyen, a színpadon">
+${alakok[nyitokep]}
 <div class="szo"><h1>Edzés és étkezés, hétről hétre hozzád igazítva</h1>
 <div><p>10 éve személyi edző vagyok Budapesten. Ha személyesen edzenél velem, ingyenes felméréssel kezdünk: ${felmeres.ido} alatt átbeszéljük, mit szeretnél, és megnézzük, hol tartasz.</p>
 <a class="gomb" href="/szemelyi-edzes/#jelentkezes" data-meres="nyito-felmeres">Személyes felmérést kérek</a>
@@ -52,7 +56,7 @@ export default {
   leiras: 'Személyi edzés Budapesten, online edzés és táplálkozási tanácsadás Brutóczki Ádámmal. Személyi edzésnél ingyenes, személyes felméréssel kezdünk.',
   ld: { '@context': 'https://schema.org', '@type': 'Person', name: 'Brutóczki Ádám', jobTitle: 'személyi edző, táplálkozási szakértő', url: oldal.cim, sameAs: [kapcsolat.instagram, kapcsolat.facebook, kapcsolat.tiktok, kapcsolat.youtube] },
   torzs: `
-${nyitokep === 'szinpad' ? plakat : portres}
+${nyitokep in alakok ? plakat : portres}
 
 ${arlista('ej')}
 ${velemenySav('', true)}
