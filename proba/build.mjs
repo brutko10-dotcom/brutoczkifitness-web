@@ -18,7 +18,7 @@ for (const f of readdirSync(ki, { recursive: true }).filter((n) => n.endsWith('.
   h = csere(h, '<link rel="stylesheet" href="/stilus.css">', '<link rel="stylesheet" href="/stilus.css"><link rel="stylesheet" href="/fizetes.css">');
   h = csere(h, '<script src="/oldal.js" defer></script>', '<script src="/oldal.js" defer></script><script src="/fizetes.js" defer></script>');
   h = csere(h, '<header class="fej">', SAV + '<header class="fej">');
-  if (f === 'online-edzes/index.html') h = csere(h, '</div></section>\n\n<section class="sav ej"><div class="sor ket fent">', fizet('online-alap') + '</div></section>\n\n<section class="sav ej"><div class="sor ket fent">');
+  if (f === 'online-edzes/index.html') h = csere(h, '</div></section>\n\n<section class="sav ej"><div class="sor kerdesek">', fizet('online-alap') + '</div></section>\n\n<section class="sav ej"><div class="sor kerdesek">');
   if (f === 'szemelyi-edzes/index.html') h = csere(h, '</div>\n<div class="csoport"><div><h2>Projektek</h2>', fizet('berlet-8') + '</div>\n<div class="csoport"><div><h2>Projektek</h2>');
   writeFileSync(ki + f, h);
 }
