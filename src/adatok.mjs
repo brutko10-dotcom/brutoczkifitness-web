@@ -81,5 +81,5 @@ export const szolgaltatasok = [
   { kod: 'glp', ut: '/glp-1/', nev: 'GLP-1 program', mit: `Három hónap edzővel, dietetikussal és pszichológussal, legfeljebb ${glp.letszam} fővel.`, ar: glp.ar + ' három hónapra', gomb: 'Megnézem a programot' },
 ];
 
-// A kezdőlap nyitóképe: 'edzoterem' (óriási név, edzőtermi kép csípőig), 'poz' (ugyanez, színpadi póz emelt karral), 'szinpad' (ugyanez a színpadi alakkal) vagy 'portre' (a pólós változat).
-export const nyitokep = 'edzoterem';
+// A kezdőlap nyitóképe: 'szinpad' (óriási név, színpadi alak) vagy 'portre' (a pólós változat).
+export const nyitokep = 'szinpad';
