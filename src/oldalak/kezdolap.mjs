@@ -6,8 +6,9 @@ import { helyszinek } from '../terkep.mjs';
 const leptet = (mi, n, nev, v, kevesebb, tobb) => `<div class="lepteto ${mi}"><span id="${mi}${n}c">${nev}</span><div role="group" aria-labelledby="sor${n}c ${mi}${n}c"><button type="button" data-lep="-1" data-mi="${mi}" data-s="${n}" aria-label="${kevesebb}">−</button><output id="${mi}${n}">${v}</output><button type="button" data-lep="1" data-mi="${mi}" data-s="${n}" aria-label="${tobb}">+</button></div></div>`;
 const sorozat = (n, kg, ism, tart, szoveg) => `<div class="sorozat"><b id="sor${n}c">${n}. sorozat</b>${leptet('kg', n, 'Súly, kg', kg, 'Kisebb súly', 'Nagyobb súly')}${leptet('ism', n, 'Ismétlés', ism, 'Kevesebb ismétlés', 'Több ismétlés')}${leptet('tart', n, 'Mennyi maradt még benned?', `<b>${tart}</b> <span>${szoveg}</span>`, 'Kevesebb maradt', 'Több maradt')}</div>`;
 
-// A nyitókép Ádám választása (D-077). Tartalék a korábbi, pólós portré: az adatok.mjs `nyitokep` sorával váltható.
+// A nyitókép Ádám választása (D-080). Tartalék a korábbi, pólós portré: az adatok.mjs `nyitokep` sorával váltható.
 const alakok = {
+  poz: '<img class="poz" src="/kepek/adam-poz.webp" srcset="/kepek/adam-poz-560.webp 560w, /kepek/adam-poz.webp 815w" sizes="(max-width: 1000px) 98vw, 640px" width="815" height="1438" fetchpriority="high" alt="Brutóczki Ádám a versenyszínpadon, egyik karja behajlítva, a másik a magasban">',
   szinpad: `<img src="/kepek/adam-szinpad.webp" srcset="/kepek/adam-szinpad-480.webp 480w, /kepek/adam-szinpad.webp 740w" sizes="(max-width: 1000px) 92vw, 620px" width="740" height="1390" fetchpriority="high" alt="Brutóczki Ádám testépítő versenyen, a színpadon">`,
 };
 const plakat = (kep) => `<section class="nyito plakat">
