@@ -7,11 +7,12 @@ const sorozat = (n, v) => `<div class="lepteto"><span id="s${n}c">${n}. sorozat<
 // A „plakát” nyitóképe kétféle alakkal készül, mellette megvan a korábbi, pólós portré. Váltani az adatok.mjs `nyitokep` sorával lehet.
 const alakok = {
   szinpad: `<img src="/kepek/adam-szinpad.webp" srcset="/kepek/adam-szinpad-480.webp 480w, /kepek/adam-szinpad.webp 740w" sizes="(max-width: 1000px) 92vw, 620px" width="740" height="1390" fetchpriority="high" alt="Brutóczki Ádám testépítő versenyen, a színpadon">`,
-  edzoterem: '<img src="/kepek/adam-edzes.webp" width="570" height="738" fetchpriority="high" alt="Brutóczki Ádám félmeztelenül az edzőteremben, derékig">',
+  edzoterem: '<img src="/kepek/adam-edzes-2.webp" srcset="/kepek/adam-edzes-2-560.webp 560w, /kepek/adam-edzes-2.webp 1080w" sizes="(max-width: 1000px) 86vw, 500px" width="1080" height="1742" fetchpriority="high" alt="Brutóczki Ádám félmeztelenül, rövidnadrágban, az edzőteremben">',
+  poz: '<img src="/kepek/adam-poz.webp" srcset="/kepek/adam-poz-560.webp 560w, /kepek/adam-poz.webp 815w" sizes="(max-width: 1000px) 92vw, 560px" width="815" height="1438" fetchpriority="high" alt="Brutóczki Ádám a versenyszínpadon, egyik karja behajlítva, a másik a magasban">',
 };
-const plakat = `<section class="nyito plakat ${nyitokep}">
+const plakat = (kep) => `<section class="nyito plakat ${kep}">
 <div class="nev" aria-hidden="true">BRUTÓCZKI</div>
-${alakok[nyitokep]}
+${alakok[kep]}
 <div class="szo"><h1>Edzés és étkezés, hétről hétre hozzád igazítva</h1>
 <div><p>10 éve személyi edző vagyok Budapesten. Ha személyesen edzenél velem, ingyenes felméréssel kezdünk: ${felmeres.ido} alatt átbeszéljük, mit szeretnél, és megnézzük, hol tartasz.</p>
 <a class="gomb" href="/szemelyi-edzes/#jelentkezes" data-meres="nyito-felmeres">Személyes felmérést kérek</a>
@@ -50,13 +51,14 @@ ${ertekeles}
 </div>
 </div></section>`;
 
-export default {
-  ut: '/',
+// A /nyitokep-2/ cím ideiglenes: Ádám itt hasonlítja össze a két nyitóképet. Élesítés előtt ki kell venni a build.mjs-ből.
+export const kezdo = (kep, ut) => ({
+  ut,
   cim: 'Edzés és étkezés, hétről hétre hozzád igazítva | Brutoczkifitness',
   leiras: 'Személyi edzés Budapesten, online edzés és táplálkozási tanácsadás Brutóczki Ádámmal. Személyi edzésnél ingyenes, személyes felméréssel kezdünk.',
   ld: { '@context': 'https://schema.org', '@type': 'Person', name: 'Brutóczki Ádám', jobTitle: 'személyi edző, táplálkozási szakértő', url: oldal.cim, sameAs: [kapcsolat.instagram, kapcsolat.facebook, kapcsolat.tiktok, kapcsolat.youtube] },
   torzs: `
-${nyitokep in alakok ? plakat : portres}
+${kep in alakok ? plakat(kep) : portres}
 
 ${arlista('ej')}
 ${velemenySav('', true)}
@@ -117,4 +119,5 @@ ${adatvedelem('Hozzájárulok, hogy Ádám az alkalmazás indulásáról e-mailb
 <details><summary>Kezdőként is jó nekem?</summary><p>Igen, ha egészséges felnőtt vagy, és szeretnél fogyni vagy erősödni. Ha várandós vagy, krónikus betegséged van, vagy volt evészavarod, előbb beszélj az orvosoddal.</p></details>
 </div>
 </div></section>`,
-};
+});
+export default kezdo(nyitokep, '/');

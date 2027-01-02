@@ -72,19 +72,29 @@
   }
 
   // ---- Előtte–utána képek húzható vonallal ----
-  // Előtte–utána: a határt a fehér fogantyúval lehet húzni (egérrel a kép bármely pontján), így telefonon a képen végighúzva lapozni lehet.
+  // Előtte–utána: a kép bármely pontján húzva (ujjal vagy egérrel) mozog a határ, koppintásra odaugrik. Lapozni a nyilakkal lehet.
+  // Ujjnál érintési eseményeket figyelünk, mert a mutatóeseményeket a telefon böngészője görgetéskor megszakítja.
   for (const d of document.querySelectorAll('.huzo')) {
     const h = d.querySelector('input');
     const rajzol = () => d.style.setProperty('--h', h.value + '%');
-    const ide = (e) => { const r = d.getBoundingClientRect(); h.value = (e.clientX - r.left) / r.width * 100; rajzol(); };
+    const ide = (x) => { const r = d.getBoundingClientRect(); h.value = (x - r.left) / r.width * 100; rajzol(); };
     h.addEventListener('input', rajzol);
+    let x0, y0, irany;
+    d.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; irany = ''; }, { passive: true });
+    d.addEventListener('touchmove', (e) => {
+      const { clientX: x, clientY: y } = e.touches[0];
+      if (!irany && Math.hypot(x - x0, y - y0) > 4) irany = Math.abs(x - x0) >= Math.abs(y - y0) ? 'oldalra' : 'le';
+      if (irany === 'le') return;
+      if (e.cancelable) e.preventDefault();
+      if (irany) ide(x);
+    }, { passive: false });
+    d.addEventListener('touchend', (e) => { if (!irany) ide(e.changedTouches[0].clientX); });
     d.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' && e.target.tagName !== 'I') return;
-      if (e.button) return;
-      d.setPointerCapture(e.pointerId); ide(e);
-      d.addEventListener('pointermove', ide);
-      const vege = () => { for (const n of ['pointerup', 'pointercancel']) d.removeEventListener(n, vege); d.removeEventListener('pointermove', ide); };
-      d.addEventListener('pointerup', vege); d.addEventListener('pointercancel', vege);
+      if (e.pointerType !== 'mouse' || e.button) return;
+      const mozog = (m) => ide(m.clientX);
+      d.setPointerCapture(e.pointerId); ide(e.clientX);
+      d.addEventListener('pointermove', mozog);
+      d.addEventListener('lostpointercapture', () => d.removeEventListener('pointermove', mozog), { once: true });
     });
   }
 

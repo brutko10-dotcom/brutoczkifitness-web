@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { oldal } from './src/adatok.mjs';
 import { keret } from './src/keret.mjs';
-import kezdolap from './src/oldalak/kezdolap.mjs';
+import kezdolap, { kezdo } from './src/oldalak/kezdolap.mjs';
 import szolgaltatasok from './src/oldalak/szolgaltatasok.mjs';
 import online from './src/oldalak/online-edzes.mjs';
 import taplalkozas from './src/oldalak/taplalkozas.mjs';
@@ -20,10 +20,10 @@ rmSync(ki, { recursive: true, force: true });
 cpSync(new URL('./statikus/', import.meta.url).pathname, ki, { recursive: true });
 // A vendégek képei szándékosan nincsenek a nyilvános tárolóban, lásd README.
 const vendegek = new URL('./vendegkepek/', import.meta.url).pathname;
-if (existsSync(vendegek)) cpSync(vendegek, ki + 'kepek/vendegek/', { recursive: true, filter: (f) => f === vendegek || /ref-\d\d-\w+\.webp$/.test(f) });
+if (existsSync(vendegek)) cpSync(vendegek, ki + 'kepek/vendegek/', { recursive: true, filter: (f) => f === vendegek || /par-\d\d-\w+\.webp$/.test(f) });
 else console.warn('Nincs vendegkepek/ mappa: az átalakulásfotók kimaradnak.');
 
-for (const o of [kezdolap, szolgaltatasok, szemelyi, online, taplalkozas, glp, rolam, adatkezeles, feltetelek, koszonom, glpKerdesek, hianyzik]) {
+for (const o of [kezdolap, szolgaltatasok, szemelyi, online, taplalkozas, glp, rolam, adatkezeles, feltetelek, koszonom, glpKerdesek, hianyzik, kezdo('poz', '/nyitokep-2/')]) {
   const hova = join(ki, o.ut.endsWith('/') ? o.ut + 'index.html' : o.ut);
   mkdirSync(dirname(hova), { recursive: true });
   writeFileSync(hova, keret(o));

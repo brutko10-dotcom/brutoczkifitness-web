@@ -41,9 +41,9 @@ const velemeny = (v) => `<figure class="kartya"><figcaption><b class="kor" aria-
 
 // Átalakulások a mostani oldalról, név és eredmény nélkül. A GLP-1 oldalra szándékosan nem kerülnek.
 const leirasok = olvas('leirasok.json', []);
-const fel = (i, n, alt) => `<img src="/kepek/vendegek/ref-${String(i + 1).padStart(2, '0')}-${n}.webp" width="540" height="720" loading="lazy" draggable="false" alt="${alt}">`;
-const fotok = `${lapozo('Előtte–utána képek', leirasok.map((l, i) => `<div class="huzo">${fel(i, 'utana', `Utána: ${l}`)}<div class="elotte">${fel(i, 'elotte', `Előtte: ${l}`)}</div><span>Előtte</span><span>Utána</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${i + 1}. átalakulás: mennyi látsszon az előtte képből"></div>`), 'atalakulas')}
-<p class="apro">A fehér körrel húzhatod a két kép határát. Mindenki máshonnan indult, ezért a te eredményed más lesz.</p>`;
+const fel = (i, n, alt) => `<img src="/kepek/vendegek/par-${String(i + 1).padStart(2, '0')}-${n}.webp" width="540" height="720" loading="lazy" draggable="false" alt="${alt}">`;
+const fotok = `${lapozo('Előtte–utána képek', leirasok.map((l, i) => `<div class="huzo">${fel(i, 'utana', `Utána: ${l}`)}<div class="elotte">${fel(i, 'elotte', `Előtte: ${l}`)}</div><span>Előtte</span><span>Utána</span>${i ? '' : '<em>Ez én vagyok</em>'}<i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${i + 1}. átalakulás: mennyi látsszon az előtte képből"></div>`), 'atalakulas')}
+<p class="apro">Húzd az ujjadat vagy az egeret a képen, és látod a változást. A nyilakkal jön a következő. Mindenki máshonnan indult, ezért a te eredményed más lesz.</p>`;
 export const atalakulasok = (hatter = '') => leirasok.length ? `<section class="sav ${hatter}"><div class="sor valtozas"><h2>Vendégeim, előtte és utána</h2>${fotok}</div></section>` : '';
 export const velemenySav = (hatter = '', kepek = false) => `
 <section class="sav ${hatter} velemeny"><div class="sor">
@@ -102,7 +102,8 @@ ${oldal.eles ? '' : '<meta name="robots" content="noindex">'}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070c1c">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
-<link rel="preload" href="/betu/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/betu/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/betu/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stilus.css">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <script src="/oldal.js" defer></script>
